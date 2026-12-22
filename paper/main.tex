@@ -1,0 +1,873 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={The nearest car and the nearest free spot in critical parking},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{section}{Section}{Sections}
+\crefname{equation}{}{}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+
+\title{The nearest car and the nearest free spot in critical parking}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the critical parking model every site of $\ZZ^d$ has a car or a parking spot with probability $\frac12$ each. The cars move as independent simple random walks and park in the first free spot they
+find. Damron, Gravner, Junge, Lyu and Sivakoff asked whether the probability that the origin is closer to a free spot than to a driving car tends to $0$. Bou-Rabee and Panagiotis proved this
+for $d\le3$ and found sparse initial laws for which it fails if $d\ge5$. We prove it for $d=4$, and we show that it fails for the parking model in every $d\ge5$. In dimension four it holds for all nonconstant i.i.d.\ integer-valued initial laws of mean zero with an exponential moment. For $d\ge5$ it fails for all such laws whose lower tail is thinner than every exponential, but for some other such laws the probability tends to $0$ along a sequence of times.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 60G50.
+
+\noindent\emph{Keywords.} Parking model, annihilating particles, random walk, contiguity.
+
+\section{Introduction}\label{sec:intro}
+
+We study a system of random walks that are absorbed by immobile holes, at the density at which every walk is absorbed and every hole is filled. The question is whether a given site ends up closer to a walk or to a hole.
+
+\phantomsection\label{def:eta}Let $\eta(y)$, $y\in\ZZ^d$, be independent and identically distributed with integer values, not constant, and such that
+\begin{equation}\label{eq:class}
+ E\eta(0)=0,\qquad Ee^{\theta_0|\eta(0)|}<\infty\quad\text{for some }\theta_0>0 .
+\end{equation}
+A site starts with $\eta(y)$ particles if $\eta(y)>0$ and with $|\eta(y)|$ holes if $\eta(y)<0$. In each round every active particle takes one step of a simple random walk, independently of the others.
+If particles arrive at a site with unfilled holes, each hole takes one of them, chosen uniformly, as long as there are any. These particles stop there for good and the others stay active. The simplest laws are
+\begin{equation}\label{eq:law}
+ P(\eta(0)=1)=P(\eta(0)=-1)=p,\qquad P(\eta(0)=0)=1-2p ,\qquad 0<p\le\tfrac12 .
+\end{equation}
+For $p=\frac12$ this is the parking model of
+Damron, Gravner, Junge, Lyu and Sivakoff \cite{DGJLS} at its critical density, with cars as particles and parking spots as holes.
+
+\phantomsection\label{def:AH}Let $A_t(x)$ be the number of active particles at $x$ after $t$ rounds and let $H_t(x)$ be the number of unfilled holes. We also write $H_t$ for the set of sites with at least one unfilled hole. By \cite[Lemma 2.6]{BRP} the two densities agree,
+\[
+ h_t:=EH_t(0)=E A_t(0),
+\]
+and $h_t\to0$. Every particle settles and every hole is filled \cite{DGJLS,BRP}. At a large time the remaining particles and holes are far from each other, and one may ask which kind is closer to a given site. Damron, Gravner, Junge, Lyu and Sivakoff \cite[Open Question 3]{DGJLS} asked whether
+\begin{equation}\label{eq:question}
+ P(0\text{ is closer to an unfilled hole than to an active particle at time }t)\to0 .
+\end{equation}
+They also asked how fast this probability decays if it tends to $0$. We do not answer that; see \cref{sec:open}.
+The particles move and spread out, while the holes that survive are those in regions which the particles have not reached. This speaks for a positive answer.
+
+Bou-Rabee and Panagiotis \cite[Theorem 1.5]{BRP} proved \cref{eq:question} for $d\le3$ and all laws in \cref{eq:class}. They showed more: for every $L$ the nearest hole is, with probability tending to $1$, at least $L$ times as far
+from $0$ as the nearest active particle. For every $d\ge5$ they found $p_d\in(0,\frac12)$ such that the probability in \cref{eq:question} stays away from $0$ for the law \cref{eq:law} with $p=p_d$ \cite[Theorem 1.6]{BRP}. For $d=4$ they report simulations that suggest the same behaviour as in $d\ge5$.
+
+\begin{theorem}\label{thm:main}
+Let $d=4$ and let the $\eta(y)$ be independent, identically distributed, integer-valued and not constant, with \cref{eq:class}. \phantomsection\label{def:E}For $L\ge1$ let $E_L(t)$ be the event that at time $t$ the nearest unfilled hole is at least $L$ times as far from $0$ as the nearest active particle.
+Then $P(E_L(t))\to1$ as $t\to\infty$, for every $L\ge1$.
+\end{theorem}
+
+So at a late time a typical site is much closer to an active particle than to a hole. Here $|x|$ is the Euclidean norm, while \cite{BRP} uses the graph distance $|x|_1$. Since $|x|\le|x|_1\le2|x|$ on $\ZZ^4$, the theorem holds for both, and with $L=2$ it gives \cref{eq:question} for the graph distance. For the law \cref{eq:law} with $p=\frac12$ this answers the first part of the question of Damron, Gravner, Junge, Lyu and Sivakoff on $\ZZ^4$. The laws in the theorem are those of \cite[Theorem 1.5]{BRP}, so in this class the answer in dimension four is the same as in $d\le3$, and no law has the property of \cite[Theorem 1.6]{BRP}.
+
+\begin{theorem}\label{thm:high}
+Let $d\ge5$, let the law of the $\eta(y)$ be as in \cref{thm:main}, and suppose that one of the following conditions holds.
+\begin{enumerate}
+\item[(i)] The supremum over all integers $j\ge0$ with $P(\eta(0)^->j)>0$ of
+\begin{equation}\label{eq:residual}
+ E\bigl[\eta(0)^--j\bigm|\eta(0)^->j\bigr]
+\end{equation}
+is finite.
+\item[(ii)] $Ee^{\theta\eta(0)^-}<\infty$ for every $\theta>0$.
+\end{enumerate}
+Then
+\[
+ \liminf_{t\to\infty}P(0\text{ is closer to an unfilled hole than to an active particle at time }t)>0 .
+\]
+\end{theorem}
+
+Here $x^-=\max(-x,0)$. Both conditions hold if $\eta(0)$ is bounded below, in particular for all laws \cref{eq:law}. Condition (i) also holds if $\eta(0)^-$ has a geometric tail, in the sense that $c\alpha^j\le P(\eta(0)^->j)\le C\alpha^j$ for some $\alpha\in(0,1)$ and all $j\ge0$. For the law \cref{eq:law} with $p=p_d$ the theorem is \cite[Theorem 1.6]{BRP}. With $p=\frac12$ and with \cite[Theorem 1.5]{BRP}, \cref{thm:main,thm:high} answer the first part of the question for the parking model on $\ZZ^d$ in every dimension: \cref{eq:question} holds if and only if $d\le4$. For $d\ge5$ the conclusion of \cref{thm:high} does not hold for all laws in \cref{eq:class}.
+
+\begin{theorem}\label{thm:law}
+For every $d\ge5$ there are a law as in \cref{eq:class}, with $\eta(0)\le1$, and a sequence $t_i\to\infty$ such that $P(E_L(t_i))\to1$ as $i\to\infty$, for every $L\ge1$.
+\end{theorem}
+
+For this law the value $-M$ has probability $e^{-\theta M}$ for a sparse sequence of integers $M$, with a small $\theta$. Up to times of order $e^{\theta M}$ a site receives at most $M/2$ particles on average. At the end of this period few other sites have holes, and the sites with initial value $-M$ still have at least $M/2$ holes on average. The number of holes, and hence of active particles, is then larger than the number of sites with a hole by a factor of at least $cM^{(d-4)/(d-2)}$. \cref{prop:crit} says that in $d\ge5$ the ratio of these numbers decides the question for every law.
+
+\subsection*{The idea}
+
+A ball of radius $R$ with $R^4h_t$ of order $1$ contains a bounded number of holes on average. We show that for large $t$ it contains none with high probability, while a ball with a large value of $R^4h_t$ contains an active particle.
+
+For the first statement we add particles far away and watch the effect on the number $N$ of holes in the ball. A particle added at $y$ changes the state at time $t$ at a single site \cite[Lemma 2.3]{BRP}: there is one more active particle or one hole less. The site moves like a random walk $X$ from $y$ that
+sometimes waits. If the ball contains a hole at time $t$ and the walk $X$ hits it before other holes, the added particle removes it. In dimension four $X$ hits a given site with probability of order $|y|^{-2}$. We now change the initial law: at $y$ we make particles a
+little more likely, and holes a little less likely, by a relative amount $|y|^{-2}/\sqrt V$ with $V=\sum_y|y|^{-4}$, where the sum is over $t^{1/4+\eps}\le|y|\le t^{1/2-\eps}$. The sum of the squares of these changes is $1$, and so
+the new law and the old one are contiguous. If $N\ge1$ with a probability that stays away from $0$, the expectation of $N$ falls by an amount of order $V/\sqrt V=\sqrt V$. In dimension four $V$ is of order $\log t$. As $EN$ is bounded this is impossible for large $t$.
+In dimension $d\ge5$ the corresponding sum converges, and in $d\le3$ it grows like a power of $t$.
+
+\emph{Example.} Suppose that the state near $0$ consists of a single hole at $z$, with $|z|\le R$, that no active particle comes near it before time $t$, and that all other holes are too far away to matter. Then $N=1$. A particle added at $y$ removes the hole with probability $q_z(y)$, the probability that $X$ from $y$ visits $z$, and for the sites $y$ in the sum this is at least $c|y|^{-2}$. The changed law adds a particle at $y$ with probability of order $|y|^{-2}/\sqrt V$. So the expected number of added particles that would remove the hole is at least of order $\sum_y|y|^{-4}/\sqrt V=\sqrt V$, and for large $t$ the hole is removed with high probability. The two laws are contiguous, so such a hole was unlikely under the original law as well.
+
+This argument is carried out in \cref{sec:holes}. It needs a control of the holes that $X$ may meet on the way, and this is the reason for looking at an interval of times in which few holes disappear. In \cref{sec:particles} we show that an active particle is near. A particle has to avoid the holes for
+about $1/h_t$ rounds, and the argument works if $h_t$ is of the same order at the beginning and at the end of this period.
+
+That this is so is proved in \cref{sec:slow}. The rate at which holes are filled is an expectation of a product of a local density of particles and a local density of holes at an earlier time. The two are negatively correlated as functions of the initial configuration. The steps of the walks could correlate them positively. A step of one walk decides at which
+of the neighbouring sites a discrepancy starts, and the effect of this choice at a late time is a function of the starting point that is nearly harmonic. By Liouville's theorem it is nearly constant. So the steps of the first rounds do not matter, and later there are few particles left. \cref{sec:proof} contains the proof of \cref{thm:main}.
+
+The upper bound that the argument gives for the probability of a hole in the ball decays only like a power of $\log t$. It says nothing about times that can be simulated.
+
+The proof of \cref{thm:high} in \cref{sec:high} starts from a bound of \cite{BRP} for the probability that there are holes at two given sites, which we extend to all laws in \cref{eq:class}. In $d\ge5$ it shows that a typical hole has no other holes at distances between a constant and a small multiple of $h_t^{-1/d}$. The holes at a smaller distance form a cluster of bounded size. By a counting argument the number of particles near such a cluster is bounded on average. We then let the particles move for a further time of order $h_t^{-2/d}$. They spread out over the ball, few holes are filled in this time, and near a typical hole there is an empty ball whose radius is a fixed multiple of $h_t^{-1/d}$. This needs that sites with holes are not much rarer than holes. If a site has $j$ holes at the start, those that are left at time $t$ are counted by $(j-I_t)^+$, where $I_t$ is the number of particles that arrive at a sink. A typical particle that comes next to the sink enters it with probability $\frac1{2d}$. If $\eta(0)^-$ has all exponential moments, we get from this that $P(I_t\le j+1)\ge2P(I_t\le j)$ for $j\le c\log t$, unless $P(I_t\le j)<t^{-3}$. It follows that the mean number of holes at a site that still has one is bounded.
+
+\subsection*{Related work}
+
+Damron, Lyu and Sivakoff \cite{DLS} studied the parking time below the critical density. Przykucki, Roberts and Scott \cite{PRS} treated the model on $\ZZ$ at and below the critical density. Bou-Rabee and Panagiotis \cite{BRP} determine, up to constants, the expected number of visits to a site at the critical density in every dimension.
+Cabezas, Rolla and Sidoravicius \cite{CRS} proved the lower bound $c/t$ for the density of particles in systems in which the two species may move at different speeds, and Johnson, Junge, Lyu and Sivakoff \cite{JJLS} improved it in $d\le3$. Qiu \cite{Qiu} gives the asymptotic density in $d\le3$ when both species move, possibly at different speeds.
+
+When both species move at the same speed and have equal densities, Bramson and Lebowitz \cite{BL91} found the order $t^{-1}$ for the density in $d\ge4$. In \cite{BL01} they prove that in $d\le3$ only one species is present near a typical site, and they announce that in $d=4$ both are, with varying concentrations. This suggests that \cref{thm:main} depends on the fact that the holes do not move. A region that has lost its holes stays without them. In the proof this enters through the inclusion $H_t\subset H_s$ for $s\le t$, which is used in \cref{sec:holes,sec:slow,sec:particles}.
+
+\subsection*{Conventions}
+
+In \cref{sec:holes,sec:slow,sec:particles,sec:proof} the dimension is $d=4$, and in \cref{sec:high} it is $d\ge5$. We write $|x|$ for the Euclidean norm. We write $P$ and $E$ for probability and expectation, $\mathbf 1\{\cdot\}$ for the indicator of an event, and $\ast$ for convolution on $\ZZ^d$. Constants $c,C>0$ may depend on the law of $\eta(0)$ and may change from line to line. We use the construction of \cite[Section 2]{BRP} in which every particle is given its own walk. The results of \cite{BRP} that we use are for the rounds described above, with uniform choices at ties, and for every law as in \cref{thm:main}. For $d=4$ they are Lemma 2.3 on one added particle, Lemmas 2.5 and 2.6 on the density, and the bounds of Corollary 1.3, whose constants may depend on the law. In \cref{sec:high} we also use Lemmas 2.7 and 4.5, Proposition 4.6 and the proofs of Lemma 8.2 and Proposition 8.3 there. The hypotheses are stated where they are used.
+
+A site may have several holes, so $h_t$ is not the probability that $0\in H_t$. Since $H_t(x)$ is an integer that does not increase with $t$,
+\begin{equation}\label{eq:sets}
+ P(x\in H_t)\le h_t,\qquad P(x\in H_{t'}\setminus H_T)\le E\bigl(H_{t'}(x)-H_T(x)\bigr)=h_{t'}-h_T\quad(t'\le T) .
+\end{equation}
+
+\section{No hole near a typical site}\label{sec:holes}
+
+\phantomsection\label{def:B}We write $B_r$ for the ball of radius $r$ about $0$, $X$ for simple random walk, $P_y$ for its law from $y$, and
+\[
+ q_z(y)=P_y(X\text{ visits }z),\qquad c\min(1,|y-z|^{-2})\le q_z(y)\le C\min(1,|y-z|^{-2}).
+\]
+Recall that $h_t$ is nonincreasing and that $c/t\le h_t\le C\log t/t$ for $t\ge2$ \cite[Lemma 2.5 and Corollary 1.3]{BRP}.
+
+\begin{proposition}\label{prop:holes}
+\phantomsection\label{def:R}Let $K\ge1$. Let $t\to\infty$ and let $s=s(t)$ satisfy $\frac t2\le s\le t-\frac t{\log^2t}$. Then, with $R=Kh_s^{-1/4}$,
+\[
+ P(H_t\cap B_R\ne\emptyset)\to0 .
+\]
+\end{proposition}
+
+\paragraph{The discrepancy.} In this paper every particle has its own walk and its own uniform variables, which decide the ties. We call the evolution from $\eta$ the base, and we compare it with the evolution in which one particle is added at a site $y$. By \cite[Lemma 2.3]{BRP} the two differ at one site at every time: either the new evolution has one more active particle there, or
+the base has one more hole. \phantomsection\label{def:D}Let $D_y(r)$ be this site after round $r$, and call the discrepancy active in the first case and waiting in the second. A waiting discrepancy sits on a site where the base has at least one hole.
+It stays there until the base has filled all holes at this site, and then it is active again. An active discrepancy is at a site without holes. It is the added particle or a particle that has settled in the base, so its next step is not used by the base. Hence the successive steps of the discrepancy are those of a simple random walk $X$ from $y$ that is independent of the evolution of the base.
+
+\begin{lemma}\label{lem:walk}
+Let $t'<T$ and $Z\subset H_T$. Suppose that $y\notin H_{t'}$ and that $X$ visits $Z$ within its first $T-t'$ steps, and visits no site of $H_{t'}\setminus Z$ before that. Then $D_y$ is waiting on a site of $Z$ at time $T$.
+\end{lemma}
+\begin{proof}
+As $Z\subset H_T\subset H_{t'}$, up to its first visit to $Z$ the path $X$ avoids $H_{t'}$. At a site where $D_y$ waits before this visit all holes have therefore been filled by time $t'$, and the same holds for the starting point $y$.
+So $D_y$ is active in every round after $t'$ until it reaches $Z$, and it reaches $Z$ by time $T$. This site is in $H_T$, so the base does not fill all its holes before $T$.
+\end{proof}
+
+\paragraph{Choice of the times.} \phantomsection\label{def:n0}Fix $0<\eps<\frac18$ and let $n_0=\lceil t^{1-\eps}\rceil$. The interval $[s,t]$ contains at least $\frac12t^{\eps}/\log^2t$ disjoint intervals of length $n_0$. The density $h$ drops by at most $h_s$ on their union,
+so on one of them, $[t',T]$ say,
+\begin{equation}\label{eq:block}
+ h_{t'}-h_T\le2t^{-\eps}\log^2t\;h_s .
+\end{equation}
+\phantomsection\label{def:Z}Holes do not reappear, so $H_t\subset H_T$ and it is enough to show that $Z:=H_T\cap B_R$ is empty with probability tending to $1$. Let $N=\sum_{z\in B_R}H_T(z)$ be the number of holes in $B_R$ at time $T$. Then $|Z|\le N$, and $N\ge1$ if and only if $Z$ is not empty. Moreover
+\begin{equation}\label{eq:N}
+ EN\le Ch_sR^4=CK^4 .
+\end{equation}
+
+\paragraph{A change of measure.} \phantomsection\label{def:w}Let $w(y)=|y|^{-2}$ if $t^{1/4+\eps}\le|y|\le t^{1/2-\eps}$ and $w(y)=0$ otherwise. Let $V=\sum_yw(y)^2$. Then $c\log t\le V\le C\log t$. Since $\eta(0)$ has mean $0$ and is not constant, there is an integer $\mu\ge1$ with $P(\eta(0)=-\mu)>0$. We fix it and put
+\[
+ \beta(\nu)=\mathbf 1\{\nu>-\mu\}-P(\eta(0)>-\mu),\qquad\sigma_0=P(\eta(0)>-\mu)\,P(\eta(0)\le-\mu)>0 .
+\]
+Then $|\beta|\le1$, $E\beta(\eta(0))=0$ and $E\beta(\eta(0))^2=\sigma_0$. For $0\le\theta\le1$ let $P_\theta$ be the law under which the $\eta(y)$ are independent with
+\[
+ P_\theta(\eta(y)=\nu)=P(\eta(0)=\nu)\bigl(1+e_y\beta(\nu)\bigr),\qquad e_y=\frac{\theta w(y)}{\sqrt V},
+\]
+and the walks are as before. So $P_0=P$, and for $\theta>0$ the values above $-\mu$ are a little more likely. For large $t$ all $e_y$ are at most $\frac12$. Since $\sum_ye_y^2\le1$ and $\frac1{1+u}\le1-u+2u^2$ for $u\ge-\frac12$,
+\[
+ E_0\Bigl(\frac{dP_\theta}{dP_0}\Bigr)^2=\prod_y(1+\sigma_0e_y^2)\le e^{\sigma_0},\qquad
+ E_\theta\Bigl(\frac{dP_0}{dP_\theta}\Bigr)^2=\prod_yE\,\frac1{1+e_y\beta(\eta(y))}\le\prod_y(1+2\sigma_0e_y^2)\le e^{2\sigma_0} .
+\]
+By the Cauchy--Schwarz inequality, for events $\mathcal U=\mathcal U(t)$
+\begin{equation}\label{eq:cont}
+ P_0(\mathcal U)\to0\ \Longrightarrow\ \sup_\theta P_\theta(\mathcal U)\to0,\qquad\quad P_{\theta(t)}(\mathcal U)\to0\text{ for some }\theta(t)\ \Longrightarrow\ P_0(\mathcal U)\to0 .
+\end{equation}
+
+\begin{lemma}\label{lem:deriv}
+\phantomsection\label{def:tau}Let $\tau(y)$ be the conditional probability, given the base, that $D_y$ is waiting on a site of $Z$ at time $T$. Then
+\[
+ -\frac{d}{d\theta}E_\theta N\ge\frac{\sigma_0}{\sqrt V}\,E_\theta\sum_yw(y)\mathbf 1\{\eta(y)=-\mu\}\tau(y).
+\]
+\end{lemma}
+\begin{proof}
+$N$ is at most the number of holes in $B_R$ at the start, which is integrable, and the density of $P_\theta$ is a finite product of bounded factors that are linear in $\theta$. So $E_\theta N$ is a polynomial in $\theta$. For an integer $\nu$ let $N^{y,\nu}$ be the value of $N$ if $\eta(y)$ is replaced by $\nu$, and let $\Psi(\nu)=E_\theta N^{y,\nu}$. As $N^{y,\nu}$ does not depend on $\eta(y)$,
+\[
+ \frac d{d\theta}E_\theta N=\sum_y\frac{w(y)}{\sqrt V}\sum_\nu P(\eta(0)=\nu)\beta(\nu)\Psi(\nu)=\sum_y\frac{w(y)}{\sqrt V}\operatorname{Cov}\bigl(\Psi(\eta(0)),\mathbf 1\{\eta(0)>-\mu\}\bigr).
+\]
+By \cite[Lemma 2.3]{BRP} an added particle does not increase $N$, so $\Psi$ is nonincreasing. Let $\delta_y=\Psi(-\mu)-\Psi(-\mu+1)\ge0$. The function $\Psi(\nu)+\delta_y\mathbf 1\{\nu>-\mu\}$ takes the same value at $-\mu$ and $-\mu+1$, and it has the same differences as $\Psi$ elsewhere. So it is nonincreasing too, and its covariance with the nondecreasing function $\mathbf 1\{\nu>-\mu\}$ is at most $0$. Hence
+\[
+ -\operatorname{Cov}\bigl(\Psi(\eta(0)),\mathbf 1\{\eta(0)>-\mu\}\bigr)\ge\delta_y\operatorname{Var}\mathbf 1\{\eta(0)>-\mu\}=\sigma_0\delta_y .
+\]
+Finally $N^{y,-\mu}-N^{y,-\mu+1}$ is the effect of one particle that is added at $y$ to a base with $\eta(y)=-\mu$. It is $1$ if the discrepancy waits on a site of $Z$ at time $T$, and $0$ otherwise. So $\delta_y$ is the conditional expectation of $\tau(y)$ under $P_\theta$ given $\eta(y)=-\mu$, which is at least $E_\theta\mathbf 1\{\eta(y)=-\mu\}\tau(y)$.
+\end{proof}
+
+\paragraph{Most bases are good.} \phantomsection\label{def:G}Let $\mathcal G$ be the event that $N\ge1$ implies $\sum_yw(y)\mathbf 1\{\eta(y)=-\mu\}\tau(y)\ge c_0V$.
+
+\begin{lemma}\label{lem:good}
+If $c_0>0$ is small, then $P_0(\mathcal G)\to1$.
+\end{lemma}
+\begin{proof}
+In this proof $C$ may also depend on $K$, while $c_1$ does not. On the event $N\ge1$ let $f(x)$ be the probability that $X$ started from $x$ visits $Z$. Since $R\le CKt^{1/4}$ and $|y|\ge t^{1/4+\eps}$ on the support of $w$, there $f(y)\ge c_1|y|^{-2}=c_1w(y)$. The sum $\sum_yw(y)^2\mathbf 1\{\eta(y)=-\mu\}$ has mean $P(\eta(0)=-\mu)V$
+and variance at most $\sum_yw(y)^4\to0$, and $E\sum_yw(y)^2\mathbf 1\{y\in H_{t'}\}\le h_{t'}V=o(V)$ by \cref{eq:sets}. So with probability tending to $1$
+\[
+ \sum_yw(y)\mathbf 1\{\eta(y)=-\mu,\,y\notin H_{t'}\}f(y)\ge\tfrac12c_1P(\eta(0)=-\mu)V .
+\]
+By \cref{lem:walk}, $\tau(y)\ge f(y)-g_1(y)-g_2(y)$ for $y\notin H_{t'}$, where $g_1(y)$ is the probability that $X$ visits $Z$ after step $n_0$, and $g_2(y)$ is the probability that within $n_0$ steps $X$ visits a site $z'\in H_{t'}\setminus Z$ and after that $Z$.
+We show that $\sum_yw(y)(g_1+g_2)(y)=o(V)$ with probability tending to $1$. By \cref{eq:N} the variable $N$ is tight.
+
+First, $g_1(y)\le CN\sum_{n>n_0}n^{-2}\le CNt^{-1+\eps}$, and $w(y)\ge t^{-1+2\eps}$ on the support of $w$. So $\sum_ywg_1\le CNt^{-\eps}V$.
+
+Next, $g_2(y)\le\sum_{z'}q_{z'}(y)f(z')$ with the sum over $z'\in H_{t'}\setminus Z$, $|z'|\le|y|+n_0\le2t$, and $f(z')\le C\sum_{z\in Z}\min(1,|z-z'|^{-2})$. Choose $\alpha=\alpha(t)\to0$ with $\alpha R\to\infty$.
+\begin{itemize}
+\item \emph{$|z'|\le(1+\alpha)R$.} By \cref{eq:sets,eq:block} the expected number of sites of $H_{t'}\setminus H_T$ in $B_R$ is at most $CR^4t^{-\eps}\log^2t\,h_s\to0$. The expected number of sites of $H_{t'}$ in $B_{(1+\alpha)R}\setminus B_R$ is at most $C\alpha R^4h_s\to0$.
+So with probability tending to $1$ there is no such $z'$.
+\item \emph{$(1+\alpha)R<|z'|\le2R$.} The number $N'$ of these $z'$ is tight, $f(z')\le CN(\alpha R)^{-2}$, and $q_{z'}(y)\le Cw(y)$ on the support of $w$. Their contribution to $\sum_ywg_2$ is at most $CNN'(\alpha R)^{-2}V=o(V)$.
+\item \emph{$2R<|z'|\le2t$.} Here $f(z')\le CN|z'|^{-2}$. With $r_1=t^{1/2-\eps}$ we have $\sum_yw(y)q_{z'}(y)\le C\min(\log t,r_1^2|z'|^{-2})$. The expectation of
+$\sum_{z'\in H_{t'}}|z'|^{-2}\min(\log t,r_1^2|z'|^{-2})$ over this range is at most $Ch_{t'}r_1^2\log t\le Ct^{-2\eps}\log^2t$. So the contribution tends to $0$ in probability.
+\end{itemize}
+This proves the lemma, with $c_0=\frac14c_1P(\eta(0)=-\mu)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:holes}]
+The function $\theta\mapsto E_\theta N$ is a polynomial, and $E_1N\ge0$. By \cref{lem:deriv,eq:N}
+\[
+ CK^4\ge E_0N-E_1N\ge\int_0^1\frac{\sigma_0c_0V}{\sqrt V}\,P_\theta(\{N\ge1\}\cap\mathcal G)\,d\theta .
+\]
+So for some $\theta=\theta(t)$ we have $P_\theta(\{N\ge1\}\cap\mathcal G)\le CK^4/(\sigma_0c_0\sqrt V)\to0$. By \cref{lem:good} and the first part of \cref{eq:cont} $P_\theta(\mathcal G^c)\to0$, hence $P_\theta(N\ge1)\to0$. By the second part $P_0(N\ge1)\to0$.
+\end{proof}
+
+\begin{remark}
+In dimension $d\ge5$ the same argument with a weight $w$ gives a lower bound of order $\sum_yw(y)|y|^{2-d}/(\sum_yw(y)^2)^{1/2}$ in place of $\sqrt V$. This is at most $(\sum_{y\ne0}|y|^{4-2d})^{1/2}<\infty$, so nothing follows. In dimension four the bound grows like
+$\sqrt{\log t}$. For $\theta=\theta(t)$ as in the proof $P_\theta(N\ge1)$ is at most of order $K^4/\sqrt{\log t}$ up to error terms. The return to $P_0$ by the Cauchy--Schwarz inequality costs a square root, so the bound for $P_0(N\ge1)$ is of order $K^2(\log t)^{-1/4}$ up to error terms.
+\end{remark}
+
+\section{The density of holes does not drop suddenly}\label{sec:slow}
+
+This section is about the function $h_t$ alone. We show that it changes at most by a factor $4$ during a time of order $1/h_t$.
+
+\begin{proposition}\label{prop:slow}
+There is $a_0>0$ such that for all large $t$
+\[
+ \frac{2a_0}{h_t}\le\frac t2\qquad\text{and}\qquad h_{t-2a_0/h_t}\le4h_t .
+\]
+\end{proposition}
+
+The loss of holes in one round is a correlation between particles and holes at an earlier time. If they were independent, this loss would be of order $h_t^2$ and the proposition would follow. The correlation that comes from the initial configuration has the right sign.
+The one that comes from the steps of the walks is a sum of the effects of single steps, and the main point is that a single step made at an early time has almost no effect at a late time.
+
+\paragraph{One discrepancy in a fixed environment.} \phantomsection\label{def:om}Let $\omega=(A_r,H_r)_{r\ge0}$ be the evolution from an initial configuration. Given $\omega$, let $D$ be the following Markov chain with time $r$. If $H_r(D_r)\ge1$, then $D_{r+1}=D_r$. If $H_r(D_r)=0$, then $D_{r+1}$ is
+a uniformly chosen neighbour of $D_r$. We say that $D$ is waiting at time $r$ in the first case and active in the second. By the discussion of the discrepancy in \cref{sec:holes}, applied to the configuration $A_r-H_r$, if a particle is added at $v$ after round $r$, then at every time $s\ge r$ the new system has the law of the old one with one more active particle at $D_s$ if $D$ is active at time $s$, and with
+one hole less at $D_s$ if $D$ is waiting, where $D_r=v$. We write $P_\omega^{(r,v)}$ for the law of $D$ with $D_r=v$. The successive steps of $D$ are those of a simple random walk that is independent of $\omega$.
+
+\begin{lemma}\label{lem:delay}
+Let $D$ and $D'$ start at $v$ at the times $r$ and $r+1$ and be driven by the same steps, in the same $\omega$. Then at every time $s>r$ either $D_s=D'_s$, or $D'$ is active and $D'_s=D_{s-1}$. \phantomsection\label{def:J}In particular $|D_s-D'_s|\le1$, and both are active or both are waiting at time $s$ unless
+\[
+ J_s:\quad D\text{ is active at time }s-1\text{ and waiting at time }s
+\]
+occurs.
+\end{lemma}
+\begin{proof}
+Suppose that $D_q=D'_{q+1}=x$ and that both have used the same number of steps. This is so for $q=r$. If $H_q(x)\ge1$, then $D$ waits, so $D_{q+1}=x=D'_{q+1}$ and the two agree from then on. If $H_q(x)=0$, then $H_{q+1}(x)=0$, since holes do not reappear. So $D$ moves in round $q+1$ and $D'$ makes the same move in round $q+2$, and the relation holds for $q+1$.
+If the two have not met by time $s$, then $D'_s=D_{s-1}=x$ with $H_{s-1}(x)=0$. Hence $H_s(x)=0$, so $D'$ is active at time $s$ and $D$ is active at time $s-1$.
+\end{proof}
+
+\paragraph{The environments.} \phantomsection\label{def:env}For an integer $\nu\ge0$ let $\omega^{(\nu)}$ be the evolution of our model with $\eta(0)$ replaced by $\nu$, and let $E^{(\nu)}$ be the expectation for it. It is independent of the old value of $\eta(0)$. If this value is at most $0$, the replacement adds particles at $0$ and only removes holes. Conditioning on this event and using \cref{eq:sets} we get
+\begin{equation}\label{eq:env}
+ P^{(\nu)}(v\in H_t)\le\frac{h_t}{P(\eta(0)\le0)}\qquad\text{for all }\nu\ge0,\ v\in\ZZ^4,\ t\ge0 .
+\end{equation}
+As the sets $H_t$ decrease and $h_t\to0$, every hole of $\omega^{(\nu)}$ is filled in the end, almost surely.
+
+\paragraph{Good times.} Let $j^{(\nu)}_s(r,v)=E^{(\nu)}P_\omega^{(r,v)}(J_s)$ for $\omega=\omega^{(\nu)}$. If $J_s$ occurs, the last step of $D$ leads to a site of $H_s$, and these steps are different for different $s$. The walk is independent of $\omega$, so for $r\le T$
+\[
+ \sum_{T<s\le2T}j^{(\nu)}_s(r,v)\le\sum_{n\le2T}P^{(\nu)}(X_n\in H_T)\le\frac{(2T+1)h_T}{P(\eta(0)\le0)}\le C\log T .
+\]
+The bound does not depend on $\nu,r,v$. \phantomsection\label{def:S}Fix weights $\alpha(\nu,r,v)>0$ with sum $1$ and let
+\[
+ \mathcal S=\Bigl\{s:\sum_{r\le s/2}\sum_{\nu,v}\alpha(\nu,r,v)j^{(\nu)}_s(r,v)\le s^{-1/2}\Bigr\}.
+\]
+At most $CT^{1/2}\log T$ of the $s\in(T,2T]$ are not in $\mathcal S$. So for large $s$ every interval in $[\frac s2,s]$ of length at least $s/\log^2s$ contains an element of $\mathcal S$.
+
+\begin{lemma}\label{lem:liouville}
+Let $\nu,r\ge0$ and $x',x''\in\ZZ^4$ be fixed and let $\omega=\omega^{(\nu)}$. For every $s$ there is a coupling of a chain $D'$ with law $P^{(r,x')}_\omega$ and a chain $D''$ with law $P^{(r,x'')}_\omega$ such that the event
+\[
+ \mathcal B_s:\quad |D'_s-D''_s|\ge s^{1/20},\text{ or one of }D',D''\text{ is active at time }s\text{ and the other is waiting}
+\]
+has a probability that tends to $0$ as $s\to\infty$ in $\mathcal S$.
+\end{lemma}
+\begin{proof}
+Put $\delta_s=s^{-1/20}$. For two states, that is pairs of a position and one of the types active and waiting, let $\Delta=\min(2,\delta_s|x-y|)$ if the types agree and $\Delta=2$ if they do not. This is a metric. Let $W_s(\omega)$ be the least expectation of $\Delta$ over all couplings of the two states at time $s$. It depends on finitely many values of $H$, so it is measurable and a minimizing coupling can be chosen measurably. On $\mathcal B_s$ we have $\Delta\ge1$, so it is enough
+that $EW_s\to0$ along $\mathcal S$. By the Kantorovich--Rubinstein theorem $W_s=\max_\Phi(g(r,x')-g(r,x''))$, where
+\[
+ g(q,v)=E^{(q,v)}_\omega\Phi(\text{state at time }s)
+\]
+and $\Phi$ runs over the functions with $|\Phi|\le1$ that are Lipschitz with constant $1$ for $\Delta$.
+
+Suppose that $EW_s$ does not tend to $0$. Then there are $\eps>0$ and $s_i\in\mathcal S$ with $EW_{s_i}\ge\eps$ and $\sum_is_i^{-1/2}<\infty$. The $s_i$ do not depend on $\omega$. By the definition of $\mathcal S$ the sum $\sum_iEP_\omega^{(q,v)}(J_{s_i})$ converges for all $q,v$. So for almost every $\omega$ we have $P_\omega^{(q,v)}(J_{s_i})\to0$ for all $q,v$, and every hole is filled in the end. Fix such an $\omega$.
+Let $\Phi_i$ be a maximizer for $s_i$ and let $g_i$ be its function $g$. By \cref{lem:delay}
+\[
+ |g_i(q,v)-g_i(q+1,v)|\le\delta_{s_i}+2P_\omega^{(q,v)}(J_{s_i})\to0 .
+\]
+Every subsequence has a further one along which $g_i(q,v)$ converges for all $q,v$. The limit $g(v)$ does not depend on $q$, and $|g|\le1$. If $H_q(v)=0$, then $g_i(q,v)$ is the mean of $g_i(q+1,\cdot)$ over the neighbours of $v$. For given $v$ this is so for all large $q$, hence $g(v)$ is the mean of $g$ over the neighbours of $v$.
+So $g$ is a bounded harmonic function on $\ZZ^4$, and it is constant by Liouville's theorem. Therefore $W_{s_i}(\omega)=g_i(r,x')-g_i(r,x'')\to0$ along this subsequence, and so along the whole sequence. As $W_s\le2$, we get $EW_{s_i}\to0$, a contradiction.
+\end{proof}
+
+\paragraph{The variance created by the steps.} We return to the model itself. \phantomsection\label{def:psi}Let $\varphi\ge0$ have finite support and put
+\[
+ X_\varphi=\sum_v\varphi(v)A_q(v),\qquad Y_\varphi=\sum_v\varphi(v)H_q(v).
+\]
+Let $\mathcal F_R$ be generated by $\eta$ and the first $R$ rounds. For $\omega=\omega^{(\nu)}$ let
+\[
+ \psi^{\varphi,\nu}_r(v)=E_\omega^{(r,v)}\bigl[\varphi(D_q)\mathbf 1\{D\text{ is active at time }q\}\bigr].
+\]
+
+\begin{lemma}\label{lem:steps}
+Let $0\le R<q$. Then
+\begin{equation}\label{eq:late}
+ E\operatorname{Var}(X_\varphi\mid\mathcal F_R)\le h_R\sum_v\varphi(v)^2,\qquad E\operatorname{Var}(Y_\varphi\mid\mathcal F_R)\le h_R\sum_v\varphi(v)^2 .
+\end{equation}
+Moreover, with $\varphi_y=\varphi(y+\cdot)$ and with $e',e''$ running over the unit vectors of $\ZZ^4$,
+\begin{equation}\label{eq:early}
+\begin{split}
+ &E\operatorname{Var}(X_\varphi\mid\eta)\le h_R\sum_v\varphi(v)^2\\
+ &\quad+\sum_{\nu\ge1}\nu P(\eta(0)=\nu)\sum_{r<R}\,\sum_{|x|\le r}\max_{e',e''}\sum_yE^{(\nu-1)}\bigl|\psi_{r+1}^{\varphi_y,\nu-1}(x+e')-\psi_{r+1}^{\varphi_y,\nu-1}(x+e'')\bigr|^2 .
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reveal the rounds one after the other. In each round reveal first the steps of the active particles, one at a time in a fixed order, and then the variables that break ties. The conditional expectation of $X_\varphi$ given the past is a martingale. It does not change when ties are broken, since $A$ and $H$ after a round depend only on the numbers of arrivals.
+
+Consider the step of a particle that started at $y$, let $\nu=\eta(y)\ge1$ be the number of particles that started there, and suppose that our particle is at $x$ after round $r$. Remove it from the start. As long as it is active, this changes nothing for the others: where it arrives and does not settle, all holes are filled by others, and the ties between the others are decided by their own variables. There is no hole at $y$. So, given $\eta(y)=\nu$, the system without our particle is the model with $\eta(y)$ replaced by $\nu-1$. It has the law of $\omega^{(\nu-1)}$ translated by $y$, and it is independent of the walk of our particle. If the
+step leads to $x'$, the full system is obtained by adding a particle at $x'$ after round $r+1$. The change of the conditional expectation of $X_\varphi$ is therefore $\bar\psi(x')$ minus the mean of $\bar\psi$ over the neighbours of $x$, where $\bar\psi(x')$ is the conditional expectation, given the past, of the function $\psi_{r+1}(x')$ in the environment without the particle; we omit the upper indices. By Jensen's inequality the conditional
+variance of the change is at most the conditional expectation of the variance of $\psi_{r+1}(x')$ for a uniform neighbour $x'$ of $x$. Changes at different steps are orthogonal, so it remains to add these variances.
+
+\emph{Rounds after $R$.} Fix the particle and the environment without it, and let $D$ be the chain in this environment that is driven by the walk of the particle from its place at time $R$. As long as the particle is active, $D$ is active and at the same site. Given the environment, $\psi_r(D_r)$ is a martingale with the final value $\varphi(D_q)\mathbf 1\{D\text{ is active at time }q\}$. The event that the particle is
+active after round $R$ does not depend on the later steps of its walk. So its contribution is at most $E\,\mathbf 1\{\text{it is active after round }R\}\varphi(D_q)^2$. We sum over all particles. By translation invariance the expected number of particles that are active after round $R$ and have $D_q=v$ is, for every $v$, the expected number of particles that start at $0$ and are active after round $R$. This is $h_R$, so the sum is at most $h_R\sum_v\varphi(v)^2$. This proves \cref{eq:late} for $X_\varphi$, and the proof for $Y_\varphi$ is the same with the waiting state in place of the active one.
+
+\emph{Rounds up to $R$.} The variance of $\psi_{r+1}(x')$ over the neighbours $x'$ of $x$ is at most the mean of $|\psi_{r+1}(x+e')-\psi_{r+1}(x+e'')|^2$ over $e',e''$. We drop the condition that the particle is active. Given $\eta(y)=\nu$, its walk is at $y+x$ after round $r$ with probability $p_r(x)\le1$, independently of the environment without it. There are $\nu$ particles that start at $y$. We sum over $\nu$, translate by $-y$ and get the second term in \cref{eq:early}.
+\end{proof}
+
+\phantomsection\label{def:pn}Let $p_n(x)$ be the probability that the walk from $0$ is at $x$ after $n$ steps, and $(p_nA)(x)=\sum_vp_n(x-v)A(v)$. In dimension four $\sum_xp_n(x)^2=p_{2n}(0)\le Cn^{-2}$. Put $\bar p_n=\frac12(p_n+p_{n+1})$.
+
+\begin{lemma}\label{lem:small}
+There is $\eps(q)$ with $\eps(q)\to0$ as $q\to\infty$ in $\mathcal S$ such that
+\[
+ E\operatorname{Var}\bigl((\bar p_nA_q)(0)\mid\eta\bigr)\le\frac{\eps(q)}{n^2}\qquad\text{if }\frac q{\log^3q}\le n\le q .
+\]
+\end{lemma}
+\begin{proof}
+Take $\varphi=\bar p_n$ in \cref{lem:steps}. Then $\sum_v\varphi(v)^2\le Cn^{-2}$. The sum over $y$ in \cref{eq:early} is at most $4\sum_v\varphi(v)^2\le Cn^{-2}$ for every $\nu$, and $\sum_{\nu\ge1}\nu P(\eta(0)=\nu)<\infty$. Since $h_R\to0$ as $R\to\infty$, it is therefore enough to show that for fixed $\nu,r,x,e',e''$ this sum is $o(n^{-2})$, uniformly in $n$; the sum over $\nu$ is then treated by dominated convergence, applied to the supremum over $n$ of $n^2$ times the sum over $y$. Let $D',D''$ be the chains of \cref{lem:liouville} in $\omega=\omega^{(\nu-1)}$ that start at time $r+1$ at $x+e'$ and $x+e''$, with $s=q$. The coupling does not depend on $y$.
+On the complement of $\mathcal B_q$ both chains are active or both are waiting, and $|D'_q-D''_q|<l:=q^{1/20}$. So
+\[
+ \bigl|\psi_{r+1}^{\varphi_y,\nu-1}(x+e')-\psi_{r+1}^{\varphi_y,\nu-1}(x+e'')\bigr|^2\le E_\omega\Bigl[2\bigl(\varphi(y+D'_q)^2+\varphi(y+D''_q)^2\bigr)\mathbf 1_{\mathcal B_q}+\operatorname{osc}(y+D'_q)^2\Bigr],
+\]
+where $\operatorname{osc}(v)=\max_{|e|<l}|\varphi(v)-\varphi(v+e)|$. We take expectations and sum over $y$. The result is at most $4P^{(\nu-1)}(\mathcal B_q)\sum_v\varphi(v)^2+\sum_v\operatorname{osc}(v)^2$. The first term is $o(n^{-2})$ by \cref{lem:liouville}.
+
+For the second term we use Fourier series on $[-\pi,\pi]^4$. Let $\hat p(\xi)=\frac14\sum_{i\le4}\cos\xi_i$. Then
+\[
+ \sum_v|\varphi(v)-\varphi(v+e)|^2=\frac1{(2\pi)^4}\int\bigl|1-e^{i\xi\cdot e}\bigr|^2\,\hat p(\xi)^{2n}\Bigl(\frac{1+\hat p(\xi)}2\Bigr)^2d\xi\le\frac{C|e|^2}{n^3}\qquad(e\ne0).
+\]
+Indeed, near $\xi=0$ the integrand is at most $|\xi|^2|e|^2e^{-cn|\xi|^2}$. Near the point where all $|\xi_i|=\pi$ the last factor is of the order of the fourth power of the distance to this point, and this part of the integral is at most $Cn^{-4}$. The remaining part is exponentially small in $n$. Summing over $|e|<l$ we get
+$\sum_v\operatorname{osc}(v)^2\le Cl^6n^{-3}=Cq^{3/10}n^{-3}=o(n^{-2})$.
+\end{proof}
+
+\begin{lemma}\label{lem:loss}
+There is $\eps_1(q)$ with $\eps_1(q)\to0$ as $q\to\infty$ in $\mathcal S$ such that for $q\le s$ and $n=s+1-q$ with $q/\log^2q\le n\le q$
+\[
+ h_s-h_{s+1}\le2h_q^2+\frac{\eps_1(q)}{n^2} .
+\]
+\end{lemma}
+\begin{proof}
+The left side is the density of the particles that settle in round $s+1$. Such a particle is active at time $q$, at $v$ say, and after $n$ further steps it is at a site of $H_s\subset H_q$. These steps are independent of the evolution up to time $q$. Let $n_1=\lfloor n/2\rfloor$ and $n_2=n-n_1$. Since $p_n\le2\bar p_n$ and $\bar p_n=\bar p_{n_1}*p_{n_2}$, translation invariance gives
+\[
+ h_s-h_{s+1}\le E\sum_vA_q(v)p_n(v)\mathbf 1\{0\in H_q\}\le E\sum_vA_q(v)p_n(v)H_q(0)\le2E[XY],
+\]
+where $X=(\bar p_{n_1}A_q)(0)$ and $Y=(p_{n_2}H_q)(0)$. Here $EX=EY=h_q$, the second moments are finite, and
+\[
+ \operatorname{Cov}(X,Y)=\operatorname{Cov}\bigl(E[X\mid\eta],E[Y\mid\eta]\bigr)+E\operatorname{Cov}(X,Y\mid\eta).
+\]
+By \cite[Lemma 2.3]{BRP} $E[X\mid\eta]$ is nondecreasing and $E[Y\mid\eta]$ is nonincreasing in every $\eta(y)$, and the $\eta(y)$ are independent. So the first covariance is at most $0$ by Harris' inequality. The second term is at most
+\[
+ \bigl(E\operatorname{Var}(X\mid\eta)\bigr)^{1/2}\bigl(E\operatorname{Var}(Y\mid\eta)\bigr)^{1/2}\le\Bigl(\frac{\eps(q)}{n_1^2}\cdot\frac{C}{n_2^2}\Bigr)^{1/2}
+\]
+by \cref{lem:small} and by \cref{eq:late} with $R=0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:slow}]
+\phantomsection\label{def:tk}Let $t_k=\min\{t:h_t\le2^{-k}\}$. By \cite[Corollary 1.3]{BRP} there is $\hat c\in(0,1]$ with $h_t\ge\hat c/(t+1)$, and $h_t\le C\log t/t$. So for large $k$
+\begin{equation}\label{eq:tk}
+ t_k\ge\hat c\,2^k-1,\qquad t_{k+1}\le Ck2^k .
+\end{equation}
+Let $b=\hat c/64$. We claim that for all large $k$
+\begin{equation}\label{eq:claim}
+ t_k-t_{k-1}\ge b2^{k-1}\quad\Longrightarrow\quad t_{k+1}-t_k\ge b2^k .
+\end{equation}
+Let $t_k-1\le s<t_{k+1}$ and $m=\lfloor b2^{k-1}/3\rfloor$. By \cref{eq:tk} $s/\log^2s\le m\le\frac s4$ for large $k$, so there is $q\in\mathcal S$ with $s-2m\le q\le s-m$. Then $q\ge t_k-1-\frac23b2^{k-1}\ge t_{k-1}$, hence $h_q\le2^{1-k}$. With $n=s+1-q>m$, \cref{lem:loss} gives
+\[
+ h_s-h_{s+1}\le8\cdot4^{-k}+\frac{C\eps_1(q)}{b^2}\,4^{-k}\le16\cdot4^{-k}
+\]
+for large $k$. From time $t_k-1$ to time $t_{k+1}$ the density falls from more than $2^{-k}$ to at most $2^{-k-1}$. This takes at least $2^{-k-1}/(16\cdot4^{-k})=2^k/32$ rounds. So $t_{k+1}-t_k\ge2^k/32-1\ge b2^k$ for large $k$.
+
+The left side of \cref{eq:claim} holds for infinitely many $k$. Otherwise we would have $t_k\le t_j+b2^k$ for some $j$ and all $k\ge j$, which contradicts \cref{eq:tk}. So there is $k_1$ with $t_{k+1}-t_k\ge b2^k$ for all $k\ge k_1$.
+
+We omit integer parts. Let $2a_0=b/5$, and let $t_k\le t<t_{k+1}$ with $k>k_1$. Since $1/h_t<2^{k+1}$, we have $2a_0/h_t\le\frac45b2^{k-1}\le t_k-t_{k-1}-1$ for large $k$. So $t-2a_0/h_t\ge t_{k-1}$, where the density is at most $2^{1-k}<4h_t$. Moreover $b2^{k-1}\le\frac t2$ by \cref{eq:tk}.
+\end{proof}
+
+\paragraph{A bound for the full variance.} In the next section we also need a simple bound for sums of $A_s$.
+
+\begin{lemma}\label{lem:var}
+For every $s\ge0$ and every finitely supported $\varphi:\ZZ^d\to\RR$, in every dimension $d$,
+\[
+ \operatorname{Var}\Bigl(\sum_v\varphi(v)A_s(v)\Bigr)\le2E\eta(0)^2\sum_v\varphi(v)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Give every particle its own walk and its own uniform variables, and let the block of $y$ consist of $\eta(y)$ and of the walks and the variables of the particles that start at $y$. The blocks are independent. By the Efron--Stein inequality the variance is at most half the sum over $y$ of the
+mean square of the change when the block of $y$ is resampled. Compare the old and the new configuration with the one in which $\eta(y)=0$. If $\eta(y)=\nu$, one passes from $0$ to $\nu$ in $|\nu|$ steps, in each of which one particle is added or removed. By \cite[Lemma 2.3]{BRP} the $i$-th step changes the sum by at most $|\varphi(D_i)|$, where $D_i$ is the site of a discrepancy at time $s$. So the mean square of the change is at most
+\[
+ 4E\Bigl(\sum_{i\le|\eta(y)|}|\varphi(D_i)|\Bigr)^2\le4E\,|\eta(y)|\sum_{i\le|\eta(y)|}\varphi(D_i)^2 .
+\]
+By translation invariance the sum of the right side over $y$ is $4E\eta(0)^2\sum_v\varphi(v)^2$.
+\end{proof}
+
+\section{A particle near a typical site}\label{sec:particles}
+
+The next proposition gives an active particle at distance of order $h_t^{-1/4}$ from $0$, if $h$ does not change much during a time of order $1/h_t$ before $t$. By \cref{prop:slow} this is always so for large $t$.
+
+\begin{proposition}\label{prop:particles}
+Let $a>0$ and $M'\ge1$. For every $\delta>0$ there is $K$ such that
+\[
+ P\bigl(A_t=0\text{ on }B_{Kh_t^{-1/4}}\bigr)\le\delta
+\]
+for all large $t$ with $2a/h_t\le\frac t2$ and $h_{t-2a/h_t}\le M'h_t$.
+\end{proposition}
+\begin{proof}
+We follow the active particles that are at distance of order $h_t^{-1/2}$ from $0$ at time $t-a/h_t$. Most of them are at sites from which a walk can reach the neighbourhood of $0$ through regions with few holes, and one of them gets there with high probability.
+
+Constants $c,C$ may also depend on $a$ and $M'$. \phantomsection\label{def:s12}Write $h=h_t$, $s_1=t-2a/h$, $s_2=t-a/h$ and $\mathcal H=H_{s_1}$; we omit integer parts. A particle that is active at time $s_2$ and whose walk avoids $\mathcal H$ up to time $t$ is active at time $t$, since holes do not reappear. We choose $\kappa$ small, then $M$ large, then
+$\eta_1$ small, then $K$ large, and put
+\[
+ B=B_{(M/h)^{1/2}},\qquad w_1=\frac{\eta_1}h,\qquad\rho=Kh^{-1/4}.
+\]
+
+\emph{Many particles.} The number of active particles in $B$ at time $s_2$ has mean $h_{s_2}|B|\ge h|B|\ge cM^2/h$ and variance at most $C|B|\le CM^2/h^2$. If $M$ is large, it is at least $\frac12h|B|$ with probability at least $1-\frac\delta5$.
+
+\phantomsection\label{def:BQ}\emph{Good sites and good boxes.} Call a site $v$ good if the walk from $v$ meets $\mathcal H$ within $2w_1$ steps with probability at most $\kappa$. By \cref{eq:sets} the expected number of meetings, averaged over $\mathcal H$, is at most $(2w_1+1)h_{s_1}\le C\eta_1$ for large $t$. So a site fails to be good with probability at most $C\eta_1/\kappa$.
+Divide $\ZZ^4$ into boxes of side $w_1^{1/2}/10$ and call a box good if at most a fraction $\kappa$ of its sites is not good. A box fails to be good with probability at most $C\eta_1/\kappa^2$. Let $Q$ be the box of $0$. From each box that meets $B$ choose a chain of at most $C(M/\eta_1)^{1/2}$ boxes, each adjacent to the next, that ends in $Q$.
+Call $v\in B$ fine if $v$ is good and all boxes of its chain are good. The expected fraction of the sites of $B$ that are not fine is at most $C_{\kappa}(M\eta_1)^{1/2}$.
+
+\emph{Most particles are at fine sites.} Let $S$ be the set of the sites of $B$ that are not fine. It depends on $\mathcal H$ only. For $\kappa_2=5C_{\kappa}(M\eta_1)^{1/2}/\delta$ we have $|S|\le\kappa_2|B|$ with probability at least $1-\frac\delta5$. The particles active at time $s_2$ are among those active at time $s_1$, moved by $n=a/h$ steps of walks that are independent of the
+evolution up to time $s_1$. So the expected number of active particles in $S$ at time $s_2$, on the event $|S|\le\kappa_2|B|$, is at most
+\[
+ E\,\mathbf 1\{|S|\le\kappa_2|B|\}\sum_{v\in S}(p_nA_{s_1})(v)\le(\kappa_2|B|)^{1/2}\Bigl(\sum_{v\in B}E(p_nA_{s_1})(v)^2\Bigr)^{1/2}\le C\kappa_2^{1/2}|B|h .
+\]
+Here we used $E(p_nA_{s_1})(v)^2\le h_{s_1}^2+Cn^{-2}\le Ch^2$, from \cref{lem:var} and $h_{s_1}\le M'h$. For small $\eta_1$ this is at most $\frac\delta{20}h|B|$. So with probability at least $1-\frac{3\delta}5$ at least $\frac14h|B|$ active particles are at fine sites at time $s_2$.
+
+\emph{The way to $Q$.} Let a walk start at a fine site. Suppose that it is at a site of some box, and let a good box be given that is this box or adjacent to it. After $w_1$ steps the walk is at a good site of the given box with probability at least $c_2-C\kappa$, where $c_2>0$ is absolute. The same holds for a number of steps between $w_1$ and $2w_1$. The walk reaches only the sites of one parity, which are half of the box, and this is included in $c_2$. If the first site is good, it does this without meeting $\mathcal H$ with probability at least $c_2-C\kappa-\kappa\ge\frac12c_2$.
+There is time for $a/\eta_1$ such moves, and this exceeds the length of a chain by more than two if $\eta_1$ is small compared with $a^2/M$. The walk follows its chain and then stays in $Q$. One of the moves takes between $w_1$ and $2w_1$ steps, so that the times add up.
+
+\emph{The last move.} It leads from $v\in Q$ to $B_\rho$ in $w_1$ steps. For large $t$ we have $\rho\le w_1^{1/2}$, and $P_v(X_{w_1}\in B_\rho)\ge c_3\rho^4/w_1^2$ with $c_3>0$ absolute. Let $\ell(v)$ be the probability that $X_{w_1}\in B_\rho$ and that $\mathcal H$ is met within $w_1$ steps. Reversing the walk we get
+\[
+ \sum_{v\in Q}\ell(v)\le\sum_{x\in B_\rho}P_x(X\text{ meets }\mathcal H\text{ within }w_1\text{ steps}),
+\]
+and the right side has mean at most $C\eta_1\rho^4$. By Markov's inequality, with probability at least $1-\frac\delta5$ we have $\ell(v)\le C\eta_1\rho^4/(\delta\kappa w_1^2)$ for all $v\in Q$ outside a set of $\kappa|Q|$ sites. For small $\eta_1$ this is at most $\frac12c_3\rho^4/w_1^2$. The move before the last ends in the exceptional set
+with probability at most $C\kappa$.
+
+\emph{Conclusion.} With probability at least $1-\frac{4\delta}5$ the state at time $s_2$ is such that at least $\frac14h|B|\ge cM^2/h$ active particles are at sites from which the walk avoids $\mathcal H$ for $a/h$ steps and ends in $B_\rho$ with probability at least $c(M,\eta_1)\rho^4/w_1^2=c'(M,\eta_1)K^4h$. Given this state the walks are independent.
+The number of these particles that are active in $B_\rho$ at time $t$ is therefore at least a sum of independent indicators with mean at least $c''(M,\eta_1)K^4$, and it vanishes with probability at most $\exp(-c''K^4)\le\frac\delta5$ for large $K$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1}}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $L\ge1$ and $\delta>0$. By \cref{prop:slow} the conditions of \cref{prop:particles} hold for all large $t$ with $a=a_0$ and $M'=4$. Let $K\ge1$ be a constant for which the conclusion of \cref{prop:particles} holds with this $\delta$ (it may be increased), and let $s=t-a_0/h_t$. Since $h_t\le C\log t/t$, we have $\frac t2\le s\le t-t/\log^2t$ for large $t$. Also $h_s\le4h_t$,
+so $LKh_t^{-1/4}\le4^{1/4}LKh_s^{-1/4}$. By \cref{prop:holes}, applied with $4^{1/4}LK$ in place of $K$, there is no hole in the ball of radius $LKh_t^{-1/4}$ about $0$ with probability tending to $1$. With probability at least $1-\delta$ there is an active particle in the ball of radius $Kh_t^{-1/4}$. So $\liminf_tP(E_L(t))\ge1-\delta$, and $\delta$ is arbitrary.
+\end{proof}
+
+\section{Dimension five and higher}\label{sec:high}
+
+In this section $d\ge5$. The laws are those in \cref{eq:class}, and constants may depend on $d$ and on the law. A constant $C_d$ depends on $d$ only. Letters that were used in \cref{sec:holes,sec:slow,sec:particles,sec:proof} and are defined again here have the new meaning. We use the Euclidean norm. The proofs are the same for the graph distance, with other constants.
+
+By \cite[Corollary 1.3]{BRP} there are $0<c\le C$ with
+\begin{equation}\label{eq:highdens}
+ \frac c{t+1}\le h_t\le\frac{C\log(t+2)}{t+1}\qquad(t\ge0).
+\end{equation}
+\phantomsection\label{def:kt}The number of sites with holes can be much smaller than the number of holes. Let
+\[
+ k_t=P(H_t(0)\ge1)\le h_t .
+\]
+
+\begin{proposition}\label{prop:crit}
+Let $d\ge5$ and let the law of $\eta(0)$ be as in \cref{eq:class}.
+\begin{enumerate}
+\item[(a)] If $k_t/h_t\to0$ along a sequence of times $t\to\infty$, then $P(E_L(t))\to1$ along this sequence, for every $L\ge1$.
+\item[(b)] If $k_t\ge c_0h_t$ for some $c_0>0$ and all $t$ in an unbounded set, then the probability in \cref{eq:question} is bounded below by a positive constant for all large $t$ in this set.
+\end{enumerate}
+\end{proposition}
+
+So the answer to the question is decided by $h_t/k_t$, the mean number of holes at a site that still has one: the probability in \cref{eq:question} tends to $0$ if and only if this number tends to infinity. We first prove this proposition, and then \cref{thm:high,thm:law}.
+
+\subsection*{Slow change of the density}
+
+\begin{lemma}\label{lem:highslow}
+We have $h_{t-s}/h_t\to1$ as $t\to\infty$, uniformly in $0\le s\le t/\log^4t$.
+\end{lemma}
+\begin{proof}
+Let $t-s\le r<t$, let $n=\lfloor t^{9/10}\rfloor$ and $q=r+1-n$. We argue as in the proof of \cref{lem:loss}. A particle that settles in round $r+1$ is active at time $q$, and after $n$ further steps, which are independent of the evolution up to time $q$, it is at a site of $H_r\subset H_q$. With $\bar p_n=\frac12(p_n+p_{n+1})$, $n_1=\lfloor n/2\rfloor$ and $n_2=n-n_1$ we get
+\[
+ h_r-h_{r+1}\le2E[XY],\qquad X=(\bar p_{n_1}A_q)(0),\quad Y=(p_{n_2}H_q)(0),\quad EX=EY=h_q .
+\]
+The covariance of $E[X\mid\eta]$ and $E[Y\mid\eta]$ is at most $0$ by Harris' inequality. \cref{lem:var} holds also with $H_s$ in place of $A_s$, with the same proof. Since $\sum_xp_m(x)^2=p_{2m}(0)\le Cm^{-d/2}$, they give $E|\operatorname{Cov}(X,Y\mid\eta)|\le(\operatorname{Var}X\operatorname{Var}Y)^{1/2}\le Cn^{-d/2}\le Cn^{-5/2}$. So by \cref{eq:highdens}
+\[
+ h_r-h_{r+1}\le2h_q^2+Cn^{-5/2}\le C\frac{\log^2t}{t^2}+Ct^{-9/4}\le C\frac{\log^2t}{t^2}.
+\]
+Summing over $r$ we obtain $h_{t-s}-h_t\le C(t\log^2t)^{-1}=o(h_t)$.
+\end{proof}
+
+\subsection*{Few sites with holes}
+
+\begin{proof}[Proof of \cref{prop:crit}(a)]
+Let $\eps_t=k_t/h_t$, which tends to $0$ along the sequence, and let
+\[
+ K=\eps_t^{-1/2},\qquad R=(K/h_t)^{1/d},\qquad n=\lfloor t/\log^4t\rfloor,\qquad s=t-n .
+\]
+Let the walk of every particle go on after the particle has settled. Let $Y$ be the number of the particles that are active at time $s$ and whose walk is in $B_R$ at time $t$, and let $Z$ be the number of those among them that settle in the rounds $s+1,\dots,t$. By translation invariance and \cref{lem:highslow}
+\[
+ EY=\#B_R\,h_s\ge cK,\qquad EZ=\#B_R\,(h_s-h_t)=o(EY).
+\]
+Given the evolution up to time $s$, $Y$ is a sum of independent indicators with mean $\sum_vA_s(v)\varphi(v)$, where $\varphi(v)=P_v(X_n\in B_R)$. Here $\sum_v\varphi(v)^2\le\sup\varphi\sum_v\varphi(v)\le C(\#B_R)^2n^{-d/2}$. So by \cref{lem:var}
+\[
+ \frac{\operatorname{Var}Y}{(EY)^2}\le\frac1{EY}+\frac{Cn^{-d/2}}{h_s^2}\le\frac CK+Ct^2n^{-5/2}\to0 .
+\]
+Hence $Y\ge\frac12EY$ and $Z\le\frac14EY$ with probability tending to $1$, and then at least one particle is active in $B_R$ at time $t$. The expected number of sites with a hole in $B_{LR}$ is at most $CL^dR^dk_t=CL^dK\eps_t=CL^d\eps_t^{1/2}\to0$.
+\end{proof}
+
+\subsection*{Two sites with holes}
+
+\phantomsection\label{def:Green}Let $G$ be the Green function of the walk, $g=G(0)$, and let $q_x(y)=G(y-x)/g$ be the probability that a walk from $y$ visits $x$. We have $q_x(y)\le1-1/g$ for $y\ne x$, and by \cite[(46)]{BRP}
+\begin{equation}\label{eq:qq}
+ \sum_vq_x(v)q_z(v)\le C_d(1+|x-z|)^{4-d} .
+\end{equation}
+Let $U_t(y)$ be the number of steps made from $y$ in the first $t$ rounds. A particle added at $y$ changes $H_t(x)$ only if the discrepancy visits $x$, and it raises the expectation of $U_t(x)$ by at most $G(y-x)$ \cite[Lemma 2.3]{BRP}.
+
+When steps are revealed one by one, we list them by the site from which they are made. The numbers of particles and holes do not depend on which of the particles at a site settle, so this choice is not revealed, and given the past the next step is uniform on the neighbours of its site.
+
+We also use the comparison of \cite[Lemma 2.3]{BRP} in the middle of a round. Suppose that some particles have made their step of the round and that one more particle has just arrived at $v$. The remaining particles of the round make the same steps in both systems. At the end of the round there is one hole less at $v$ or one more active particle there. So \cite[Lemma 2.3]{BRP} applies from this time on, and the discrepancy moves like a walk from $v$.
+
+\begin{lemma}\label{lem:odo}
+Let $d\ge4$, and let the $\eta(y)$ be independent and identically distributed and integer-valued, with $Ee^{\theta|\eta(0)|}<\infty$ for some $\theta>0$. Let $\zeta_n(x)=\sum_{j<n}\sum_yp_j(x-y)\eta(y)$. If $r\ge2$ and $r\ge\log(t+1)$, then
+\[
+ \|U_t(0)\|_r\le C_d\bigl(r+\max_{n\le t}\|\zeta_n(0)\|_r\bigr).
+\]
+If $E\eta(0)=0$, then $\|U_t(0)\|_r\le Cr$, where $C$ depends on $d$ and on the law.
+\end{lemma}
+\begin{proof}
+Write $\bar f(x)$ for the mean of a function $f$ over the neighbours of $x$. Let $w_0=0$, and let $w_{n+1}(x)$ be $\bar w_n(x)-\bar U_n(x)$ plus the number of steps to $x$ among the first $U_n(y)$ steps from every $y\sim x$, as in \cite[(24)]{BRP}. Let $Z_n=w_n+\zeta_n$. Since $\zeta_{n+1}=\eta+\bar\zeta_n$, and $U_{n+1}(x)$ is the positive part of the sum of $\eta(x)$ and the same number of steps to $x$,
+\[
+ U_{n+1}-Z_{n+1}=\max\{\bar U_n-\bar Z_n,\,-Z_{n+1}\}.
+\]
+By induction $0\le U_n(x)-Z_n(x)\le E_x\max_{j\le n}|Z_{n-j}(X_j)|$. So by Jensen's inequality and translation invariance
+\[
+ \|U_t(0)\|_r\le2(t+1)^{1/r}\max_{n\le t}\|Z_n(0)\|_r\le2e\max_{n\le t}\bigl(\|w_n(0)\|_r+\|\zeta_n(0)\|_r\bigr).
+\]
+By \cite[Proposition 4.6]{BRP}, which rests on a martingale inequality of Pinelis \cite{Pin}, $\|w_n(0)\|_r\le C_d(\sqrt{r\|U_t(0)\|_r}+r)$ for $n\le t$. All these norms are finite, and the first claim follows. We have $\zeta_n(0)=\sum_yg_n(y)\eta(y)$ with $0\le g_n=\sum_{j<n}p_j\le G$ and $\sum_yg_n(y)^2\le C_d\log(n+1)$. If $E\eta(0)=0$, then the inequality of Pinelis, in the form of \cite[Lemma 4.5]{BRP}, gives $\|\zeta_n(0)\|_r\le C(\sqrt{r\log(n+1)}+r)\le Cr$.
+\end{proof}
+
+With $r=\max(2,\lceil\log(t+2)\rceil)$ we get $(t+1)h_t\le\sum_{s\le t}h_s=EU_{t+1}(0)\le C\log(t+2)$, which is the upper bound in \cite[Corollary 1.3]{BRP} for $d\ge4$. The proof given there uses estimates for the divisible sandpile from another preprint.
+
+The following bound is \cite[Proposition 8.3]{BRP} for the laws \cref{eq:law} with $p\le\frac14$. We follow the proof given there. The changes are needed since a site may start with many holes.
+
+\begin{proposition}\label{prop:pair}
+Let the law of $\eta(0)$ be as in \cref{eq:class}. There are $\ell_1$, $t_1$ and $C$ such that for $t\ge t_1$ and $|x-z|\ge\ell_1$
+\[
+ P(H_t(x)\ge1,\,H_t(z)\ge1)\le Ck_t^2\exp\bigl\{C\log t\,|x-z|^{4-d}\bigr\}+t^{-4}.
+\]
+\end{proposition}
+\begin{proof}
+Let $F_x=\{H_t(x)\ge1\}$. Let some of the variables that determine the evolution be revealed, and let $a_0$ and $a_1$ be the conditional probabilities of $F_x$ without and with one more particle at $v$. The path of the discrepancy is that of a walk which is independent of the evolution without the added particle. Hence
+\begin{equation}\label{eq:one}
+ (1-q_x(v))a_0\le a_1\le a_0 .
+\end{equation}
+
+\emph{Truncation.} Choose $\ell$ such that $1-q_x(y)\ge e^{-\theta_0/4}$ for $|y-x|>\ell$. Let $N_x$ and $N_z$ be the balls of radius $\ell$ about $x$ and $z$, and let $\ell_1$ be so large that they are disjoint, $q_z\le\frac12$ on $N_x$ and $q_x\le\frac12$ on $N_z$. Let $T=C\log t$, where $C$ is such that with probability at least $1-\frac12t^{-4}$ all $\eta(y)$ with $y\in N_x\cup N_z$ are at least $-T$. Let $P'$ be $P$ conditioned on this event. It is enough to bound $P'(F_x\cap F_z)$, and $P'\le2P$.
+
+\emph{Factors.} Under $P'$ we reveal first the values $\eta(y)$ that matter, one by one, and then the steps in the order in which they are made. Let $a$ and $b$ be the conditional probabilities of $F_x$ and $F_z$. Suppose that for every variable there is a number $f\ge1$, known before the variable is revealed, such that the conditional expectation of the new product $ab$ is at most $f$ times the old one. If $D$ is the product of these factors, then $ab/D$ is a supermartingale. The number of steps is finite but not bounded, so we use Fatou's lemma at the end. Since $ab$ ends as the indicator of $F_x\cap F_z$,
+\begin{equation}\label{eq:super}
+ E'\bigl[\mathbf 1_{F_x\cap F_z}D^{-1}\bigr]\le P'(F_x)P'(F_z)\le4k_t^2 .
+\end{equation}
+If $a$ or $b$ is $0$ we take $f=1$. In the three cases below $a(\nu)$ and $b(\nu)$ are the values after $\eta(y)=\nu$ is revealed. They are nonincreasing in $\nu$.
+
+\emph{Initial values at $y\in N_x$.} Let $q=q_z(y)\le\frac12$. By \cref{eq:one} $b(\nu)\le(1-q)^{-T}b(0)\le e^{2qT}b(0)$ for $\nu\ge-T$. The mean of $b(\nu)$ is at least $\frac12P(\eta(0)\le0)b(0)$ for large $t$. So we can take $f=Ce^{2qT}\le C\exp\{C\log t\,|x-z|^{2-d}\}$. The same holds for $y\in N_z$. There are at most $C$ such sites.
+
+\emph{Initial values at other sites.} Let $a(\nu)=a(0)(1+\delta)$ and $b(\nu)=b(0)(1+\delta')$. By \cref{eq:one} and the choice of $\ell$ we have $|\delta|\le|\nu|q_x(y)e^{\theta_0\nu^-/4}$, and $|\delta'|\le|\nu|q_z(y)e^{\theta_0\nu^-/4}$. So $E|\delta\delta'|$ and $E|\delta|E|\delta'|$ are at most $Cq_x(y)q_z(y)$. The means of $1+\delta$ and $1+\delta'$ are at least $P(\eta(0)\le0)>0$. Hence we can take $f=\exp\{Cq_x(y)q_z(y)\}$.
+
+\emph{Steps.} Let a step from $y$ be revealed, let $a_*$ and $b_*$ be the values without the particle that makes it, and let $a_*(1-\alpha_v)$ and $b_*(1-\beta_v)$ be the values if the step leads to $v$. By \cref{eq:one} $0\le\alpha_v\le q_x(v)$ and $0\le\beta_v\le q_z(v)$. The mean of $q_x$ over the neighbours of $y$ is at most $1-1/g$, also for $y=x$. So the means of $1-\alpha_v$ and $1-\beta_v$ are at least $1/g$, and we can take $f=\exp\{g^2\pi(y)\}$ with $\pi(y)=\frac1{2d}\sum_{v\sim y}q_x(v)q_z(v)$.
+
+\emph{End.} By \cref{eq:qq} we obtain
+\[
+ D\le C\exp\Bigl\{C\log t\,|x-z|^{4-d}+C\sum_y\pi(y)U_t(y)\Bigr\},\qquad\sum_y\pi(y)\le C|x-z|^{4-d}.
+\]
+By \cref{lem:odo} and Minkowski's inequality the $L^r$ norm of the last sum, for $r=\lceil6\log t\rceil$, is at most $C\log t\sum_y\pi(y)$. So with $P$-probability at least $1-t^{-6}$ the sum is at most $Ce\log t\sum_y\pi(y)$. On this event $D\le C\exp\{C\log t\,|x-z|^{4-d}\}$, and \cref{eq:super} gives the claim.
+\end{proof}
+
+\subsection*{Many sites with holes}
+
+The proof of \cite[Theorem 1.6]{BRP} also starts from holes that are isolated on the scale $h_t^{-1/d}$ and uses mass transport. Here a site with a hole may have others within a bounded distance, and the ball around it is cleared by letting the particles run for a time of order $R^2$.
+
+\begin{proof}[Proof of \cref{prop:crit}(b)]
+Let $t$ be large with $k_t\ge c_0h_t$. Constants may depend on $c_0$. \phantomsection\label{def:good}Let $\chi\in(0,1]$ be a constant to be chosen, and let
+\[
+ R=\chi h_t^{-1/d},\qquad s=\lceil R^2\rceil,\qquad t_0=t-s .
+\]
+By \cref{eq:highdens} $R\to\infty$ and $s\le Ct^{2/d}$. So $h_{t_0}/h_t\to1$ by \cref{lem:highslow}, and $k_{t_0}\ge k_t\ge\frac12c_0h_{t_0}$. Write $h=h_{t_0}$ and $k=k_{t_0}$.
+
+\emph{Good sites.} Fix $\ell_2\ge\ell_1$ so large that $C\ell_2^{4-d}\le\frac14$ for the constant $C$ in the exponent in \cref{prop:pair}. We call a site with a hole at time $t_0$ \emph{good} if there is no other such site at a distance in $[\ell_2,4R]$ from it. We apply \cref{prop:pair} at time $t_0$. For $\ell_2\le|x|\le(\log t_0)^{1/(d-4)}$ the bound is at most $Ck^2t_0^{1/4}+t_0^{-4}$, and there are at most $C(\log t_0)^{d/(d-4)}$ such sites. For the other $x$ with $|x|\le4R$ it is at most $Ck^2+t_0^{-4}$, and there are at most $CR^d\le2C\chi^dh^{-1}$ of them. Since $c/t_0\le k\le h\le C\log t_0/t_0$, the density of the sites with a hole that are not good is at most $C\chi^dk+o(k)$. We fix $\chi$ so small that for large $t$ it is at most $\frac18k$.
+
+Two good sites at distance at most $4R$ have distance less than $\ell_2$. As $2\ell_2<4R$, this is an equivalence relation on the good sites. Its classes have at most $C\ell_2^d$ elements, and good sites of different classes have distance more than $4R$. So for $j\ge1$ every ball of radius $jR$ contains at most $C\ell_2^dj^d$ good sites. Let $\mathcal A=\{0\text{ is good}\}$. By the mass transport principle
+\begin{equation}\label{eq:mtp}
+ E\,\mathbf 1_{\mathcal A}\sum_{|v|\le jR}A_{t_0}(v)=E\,A_{t_0}(0)\,\#\{\text{good sites in }B_{jR}\}\le C\ell_2^dj^dh .
+\end{equation}
+
+\emph{Clearing a ball.} Let $0<\kappa\le1$, and let $Y$ be the number of particles that are active at time $t$ in $B_{\kappa R}$. Such a particle was active at time $t_0$, at $v$ say, and then made $s$ steps, which are independent of the evolution up to time $t_0$. Since $R^2\le s\le2R^2$, for large $t$ the probability that these steps lead from $v$ to $B_{\kappa R}$ is at most $Cs^{-d/2}(\kappa R)^d\le C\kappa^d$, and it is at most $Ce^{-cj^2}$ if $|v|\ge jR$ and $j\ge2$. Let $j_0\ge2$ be an integer. By \cref{eq:mtp}
+\[
+ E\,\mathbf 1_{\mathcal A}Y\le C\ell_2^dj_0^d\kappa^dh+\sum_{j\ge j_0}C\ell_2^d(j+1)^de^{-cj^2}h .
+\]
+Since $h\le2k/c_0$, we can choose first $j_0$ and then $\kappa$, not depending on $t$, such that this is at most $\frac18k$.
+
+\emph{Conclusion.} \phantomsection\label{def:zz}Let $\mathcal Z$ be the set of the good sites $z$ that still have a hole at time $t$ and are such that no particle is active at time $t$ within distance $\kappa R$ from $z$. The probability that $0$ has a hole at time $t_0$ and none at time $t$ is at most $h_{t_0}-h_t=o(k)$. So
+\[
+ P(0\in\mathcal Z)\ge\tfrac78k-o(k)-\tfrac18k\ge\tfrac12k
+\]
+for large $t$. Let $z\in\mathcal Z$ and $|x-z|<\frac12\kappa R$. Every active particle at time $t$ has distance more than $\kappa R$ from $z$, and so more than $\frac12\kappa R$ from $x$. Hence $x$ is closer to an unfilled hole than to an active particle. The ball of radius $\frac12\kappa R$ about $0$ contains at most $C\ell_2^d$ points of $\mathcal Z$, since they belong to one class. So the probability in \cref{eq:question} is at least
+\[
+ P\bigl(\mathcal Z\cap B_{\kappa R/2}\ne\emptyset\bigr)\ge\frac{E\,\#(\mathcal Z\cap B_{\kappa R/2})}{C\ell_2^d}\ge\frac{c(\kappa R)^dk}{C\ell_2^d}\ge\frac{c\,c_0\kappa^d\chi^d}{\ell_2^d}
+\]
+for all large $t$ with $k_t\ge c_0h_t$, where $R^dk\ge R^dk_t\ge c_0\chi^d$. This is a positive constant.
+\end{proof}
+
+\subsection*{Arrivals at a sink}
+
+\phantomsection\label{def:sink}Remove the particles or holes at $0$ and let $0$ be a sink, where every arriving particle stops. Let $I_t$ be the number of particles that arrive at $0$ in the first $t$ rounds, and let $m_t=EU_t(0)=\sum_{s<t}h_s$.
+
+For the laws \cref{eq:law} with $p\le\frac14$ the next lemma is contained in the proof of \cite[Lemma 8.2]{BRP}, and the proof is the same.
+
+\begin{lemma}\label{lem:sink}
+The variable $I_t$ is independent of $\eta(0)$, and $H_t(0)=(\eta(0)^--I_t)^+$. Moreover $m_t/g\le EI_t\le m_t$.
+\end{lemma}
+\begin{proof}
+As long as fewer than $\eta(0)^-$ particles have arrived at $0$, all of them have settled there, and outside $0$ the process is the same as with a sink. This gives the formula. Let $f(y)$ be the expected number of steps made from $y\ne0$ in the first $t$ rounds of the process with a sink, and $f(0)=0$. A sink acts like a large number of holes, so by \cite[Lemma 2.3]{BRP} there are fewer steps and fewer active particles than in the original process, and at least as many holes at every $y\ne0$. So for $y\ne0$ the balance of mass at $y$ gives $\frac1{2d}\sum_{v\sim y}f(v)-f(y)\le E[A_t(y)-H_t(y)]-E\eta(y)=0$. Also $f(y)=m_t$ for $|y|>t$. We stop the walk from $y$ when it hits $0$ or leaves $B_t$ and get $m_tP_y(X\text{ does not visit }0)\le f(y)\le m_t$. Now $EI_t$ is the mean of $f$ over the neighbours of $0$, and the mean of $P_y(X\text{ does not visit }0)$ over them is $1/g$.
+\end{proof}
+
+For $i\ge0$ let $\sigma_i=P(I_t\le i)$. Let $U^0_t(y)$ be the number of steps made from $y\ne0$ in the first $t$ rounds of the process with a sink, and let $W_t=\sum_{y\sim0}U^0_t(y)$. Every arrival at $0$ comes from one of these $W_t$ steps.
+
+\begin{lemma}\label{lem:switch}
+For $i\ge0$ we have $E[W_t\mathbf 1\{I_t\le i\}]\le2d(i+1)\sigma_{i+1}$.
+\end{lemma}
+\begin{proof}
+Given $\eta$ we reveal the steps in the order in which they are made. Suppose that the next step is made from a neighbour $y$ of $0$. Let $\pi_v(i)$ be the conditional probability of $I_t\le i$ if this step leads to $v$, and $\pi_*(i)$ the one if the particle that makes it is deleted. By the one-particle comparison $\pi_v(i)\le\pi_*(i)$ for all $v$, and $\pi_*(i)=\pi_0(i+1)$, since a step to $0$ is exactly one more arrival. The step is uniform on the $2d$ neighbours of $y$, so the conditional probability that it does not lead to $0$ and that $I_t\le i$ is at most
+\[
+ \tfrac{2d-1}{2d}\,\pi_0(i+1),
+\]
+which is $2d-1$ times the conditional probability that it leads to $0$ and that $I_t\le i+1$. We sum over all steps from neighbours of $0$ and get
+\[
+ E[(W_t-I_t)\mathbf 1\{I_t\le i\}]\le(2d-1)E[I_t\mathbf 1\{I_t\le i+1\}]\le(2d-1)(i+1)\sigma_{i+1}.
+\]
+Finally $E[I_t\mathbf 1\{I_t\le i\}]\le i\sigma_i\le(i+1)\sigma_{i+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:chain}
+Suppose that $Ee^{\theta\eta(0)^-}<\infty$ for all $\theta>0$. Then there is $c_1>0$ such that for all large $t$ and all $i\ge0$ with $\sigma_i\ge t^{-3}$
+\[
+ E[W_t\mid I_t\le i]\ge c_1\log t .
+\]
+\end{lemma}
+\begin{proof}
+Let $\ell\ge2$ be an integer, and let $N$ be such that every site of $B_\ell\setminus\{0\}$ is joined to a neighbour of $0$ by a path of at most $N$ steps in $B_{\ell+2}\setminus\{0\}$. Let $t'=t-N$ and let $V$ be the mean of $U^0_{t'}$ over $B_\ell\setminus\{0\}$.
+
+\emph{$V$ is large.} The function $f$ in the proof of \cref{lem:sink} is at least $m_t/g$ outside $0$. By \cref{eq:highdens} there is $c_2>0$ with $EV\ge4c_2\log t$ for large $t$. Let $r=\lceil4\log t\rceil$. If a particle is added at $y$, then the expectation of $V$ rises by at most the mean $\varphi(y)$ of $G(x-y)$ over $x\in B_\ell\setminus\{0\}$. This function has a maximum of at most $C\ell^{2-d}$ and a sum of squares of at most $C\ell^{4-d}$ by \cref{eq:qq}. We reveal first the $\eta(y)$ and then the steps in the order in which they are made. A step to $v$ raises the conditional expectation of $V$ by at most $\varphi(v)$, compared with the system without the particle that makes it. We use \cite[Lemma 4.5]{BRP} for both parts. Since $U^0_t\le U_t$ and $\|U_t(0)\|_r\le C\log t$, we obtain
+\[
+ \|V-EV\|_r\le C\bigl(\ell^{(4-d)/2}\sqrt{r\log t}+\ell^{2-d}r\bigr)\le C\ell^{-1/2}\log t .
+\]
+We fix $\ell$ so large that this is at most $\frac2ec_2\log t$. Then $P(V\le2c_2\log t)\le e^{-r}\le t^{-4}$.
+
+\emph{Conditioning.} Let $Q=P(\,\cdot\mid I_t\le i)$. Then $Q(V\le2c_2\log t)\le t^{-1}$. Let $\eps_1>0$ be a constant to be chosen. Since all exponential moments of $\eta(0)^-$ are finite, $P(\eta(0)^->\eps_1\log t)\le t^{-5}$ for large $t$. So with $Q$-probability tending to $1$ all sites of $B_{\ell+2}$ have at most $\eps_1\log t$ holes at the start. Let the initial values and some steps be revealed, let the next step be made from $y$, and let $v\ne0$ be a neighbour of $y$. If $a_*$ is the conditional $P$-probability of $\{I_t\le i\}$ without the particle that makes this step, then the one for a step to $v$ is at least $(1-q_0(v))a_*\ge a_*/g$, and it is at most $a_*$ for all destinations. So under $Q$ the step leads to $v$ with conditional probability at least $\lambda=1/(2dg)$. By Chernoff's bound the $Q$-probability that at least $n$ steps are made from $y$ and at most $\lambda n/2$ of the first $n$ lead to $v$ is at most $e^{-\lambda n/8}$. These bounds do not depend on $i$.
+
+\emph{A chain of sites.} Let $n_0=c_2\log t$, $n_{j+1}=\frac14\lambda n_j$ and $\eps_1=c_2(\lambda/4)^{N+1}$. With $Q$-probability tending to $1$ there is $x_0\in B_\ell\setminus\{0\}$ with $U^0_{t'}(x_0)\ge n_0$, and the previous event does not occur for $n=\lceil n_j\rceil$, $j\le N$, any $y\in B_{\ell+2}\setminus\{0\}$ and any neighbour $v\ne0$ of $y$. Let $x_0,\dots,x_l$ with $l\le N$ be a path in $B_{\ell+2}\setminus\{0\}$ to a neighbour $x_l$ of $0$. If $U^0_{t'+j}(x_j)\ge n_j$, then at least $\frac12\lambda n_j$ particles have arrived at $x_{j+1}$ by time $t'+j$. At most $\eps_1\log t$ of them settle there, and the others leave by time $t'+j+1$. So $U^0_{t'+j+1}(x_{j+1})\ge\frac12\lambda n_j-\eps_1\log t\ge n_{j+1}$. Hence $W_t\ge U^0_t(x_l)\ge n_N$, and the claim holds with $c_1=\frac12c_2(\lambda/4)^N$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:high}]
+By \cref{prop:crit}(b) it is enough to show that $k_t\ge ch_t$ for all large $t$. By \cref{lem:sink}
+\begin{equation}\label{eq:depth}
+ h_t=E(\eta(0)^--I_t)^+,\qquad k_t=P(\eta(0)^->I_t).
+\end{equation}
+
+(i) Let $C_0$ be the supremum in \cref{eq:residual}. Then $E(\eta(0)^--j)^+\le C_0P(\eta(0)^->j)$ for all $j\ge0$, and since $I_t$ is independent of $\eta(0)$ we get $h_t\le C_0k_t$.
+
+(ii) Let $j_1=\lfloor c_1\log t/(4d)\rfloor$. If $i+1\le j_1$ and $\sigma_i\ge t^{-3}$, then by \cref{lem:switch,lem:chain}
+\[
+ \sigma_{i+1}\ge\frac{c_1\log t}{2d(i+1)}\,\sigma_i\ge2\sigma_i .
+\]
+Hence for $1\le j\le j_1$
+\[
+ E(j-I_t)^+=\sum_{i<j}\sigma_i\le2\sigma_{j-1}+jt^{-3}=2P(I_t<j)+jt^{-3}.
+\]
+We put $j=\eta(0)^-$ and take expectations. By \cref{eq:depth}
+\[
+ h_t\le2k_t+t^{-3}E\eta(0)^-+E\bigl[\eta(0)^-\mathbf 1\{\eta(0)^->j_1\}\bigr].
+\]
+Since all exponential moments of $\eta(0)^-$ are finite, the last term is at most $t^{-3}$ for large $t$. As $h_t\ge c/(t+1)$, we get $k_t\ge\frac13h_t$ for large $t$.
+\end{proof}
+
+\subsection*{A law with deep sites}
+
+\begin{proof}[Proof of \cref{thm:law}]
+\emph{The law.} \phantomsection\label{def:deep}Let $\theta\in(0,1)$ be a number that depends on $d$ only and is fixed below. Let $M_1<M_2<\dots$ be integers, $\rho_j=e^{-\theta M_j}$, and
+\[
+ P(\eta(0)=-1)=\tfrac14,\qquad P(\eta(0)=-M_j)=\rho_j,\qquad P(\eta(0)=1)=\tfrac14+\sum_j\rho_jM_j,
+\]
+and $\eta(0)=0$ otherwise. If $M_1$ and the ratios $M_{j+1}/M_j$ are large, this is a law with mean $0$, and it satisfies \cref{eq:class} for $\theta_0<\theta$. We choose the $M_j$ one after another. Let $i\ge1$ and suppose that $M_j$ is given for $j<i$. Let $\mathcal L_i$ be the law in which only the values $-M_j$ with $j<i$ occur, with probabilities $\rho_j$, and $P(\eta(0)=-1)=\frac14$, $P(\eta(0)=1)=\frac14+\sum_{j<i}\rho_jM_j$ and the value $0$ otherwise. It has mean $0$ and values in $[-\bar M,1]$ with $\bar M=M_{i-1}$ for $i\ge2$ and $\bar M=1$ for $i=1$. We now choose $M=M_i$ large. In this proof \emph{large} means large depending on $d$, $\theta$, $\mathcal L_i$ and $i$. Let $\rho=\rho_i$ and $t=\lfloor1/(8\rho)\rfloor$, so that $\log t\le\theta M$. If $M$ is large, and if later the $M_j$ with $j>i$ are chosen large enough,
+\[
+ \bar M^2\le M,\qquad\rho M^2\le1,\qquad\sum_{j\ge i}\rho_jM_j\le2\rho M,\qquad\#B_t\sum_{j>i}\rho_j\le\rho .
+\]
+Each $M_j$ has to satisfy finitely many conditions of this kind.
+We show that at time $t$ the sites with $\eta(y)=-M$ still have many holes and that few other sites have any.
+
+\emph{There are few arrivals.} For a law with mean $0$ and values in $[-\bar M,1]$ the bounded difference inequality gives $\|\zeta_n(0)\|_r\le C_d\bar M\sqrt r$, as $\sum_yG(y)^2<\infty$. So \cref{lem:odo} with $r=\max(2,\lceil\log(n+1)\rceil)$ gives a constant $C_1\ge1$, depending on $d$ only, with
+\[
+ EU_n(0)\le C_1\log n\qquad\text{for all }n\ge n_0(\text{law}).
+\]
+Let $\eta'$ arise from $\eta$ by replacing the values $-M_j$ with $j\ge i$ by $0$, and let $m'_t$ be $EU_t(0)$ for $\eta'$. The law of $\eta'(0)$ is that of $\mathcal L_i$, except that $1$ has additional probability $\sum_{j\ge i}\rho_jM_j\le2\rho M$, taken from $0$. By \cite[Lemma 2.7]{BRP} the density of active particles is at most that for $\mathcal L_i$ plus $2\rho M$, and it is at least that for $\eta$. So for large $M$ and all $s\le t$
+\begin{equation}\label{eq:few}
+ m_s\le m'_t\le C_1\log t+2\rho Mt\le C_1\theta M+\tfrac14M\le\tfrac12M,\qquad\text{if }\theta\le\frac1{4C_1}.
+\end{equation}
+
+\emph{There are many holes, and so many arrivals.} By \cref{lem:sink,eq:few} $h_s\ge\rho(M-EI_s)\ge\frac12\rho M$ for $s\le t$. Hence $m_t\ge\frac12t\rho M\ge\frac1{17}M$ and $EI_t\ge4\eps M$ with $\eps=1/(68g)$.
+
+\emph{The other holes are filled.} By \cref{lem:sink} $k_t\le P(\eta(0)\le-M)+P(I_t\le \bar M)\le2\rho+P(I_t\le \bar M)$. We claim that
+\begin{equation}\label{eq:shallow}
+ P(I_t\le \bar M)\le C_d\rho M^{2/(d-2)} .
+\end{equation}
+Let $r_0=\lceil M^{1/(d-2)}\rceil$. Let $\hat\eta$ arise from $\eta$ by replacing all values below $-M$, and the values $-M$ at sites of $B_{r_0}\setminus\{0\}$, by $0$. The value at $0$ does not matter for the arrivals. Let $\hat I_t$ be the number of arrivals for $\hat\eta$. As $\eta\le\hat\eta\le\eta'$, we have $E\hat I_t\ge4\eps M$. Let $M$ be so large that $\bar M\le\eps M$. If $I_t\le \bar M$, then one of the following holds.
+\begin{itemize}
+\item There is a value below $-M$ in $B_t$. This has probability at most $\rho$.
+\item There are two sites in $B_{r_0}\setminus\{0\}$ with the value $-M$. This has probability at most $C_d(r_0^d\rho)^2\le\rho$ for large $M$.
+\item There is exactly one such site $y$ in $B_{r_0}\setminus\{0\}$, no value below $-M$ in $B_t$, and $\hat I_t-I_t>\eps M$. We condition on the values at the other sites. For given $y$, $\hat\eta$ has $M$ more particles than $\eta$ in $B_t$, all at $y$. The mean number of the $M$ discrepancies that enter $0$ is at most $Mq_0(y)$. By Markov's inequality the event has probability at most $\rho\sum_{0<|y|\le r_0}q_0(y)/\eps\le C_d\rho r_0^2$.
+\item $\hat I_t\le2\eps M\le E\hat I_t-2\eps M$.
+\end{itemize}
+It remains to bound the probability of the last event. Let $r=\gamma M$ with $0<\gamma\le1$. Given $\hat\eta$, we reveal the steps in the order in which they are made. The change of the conditional expectation of $\hat I_t$ by a step from $y$ is at most $1$, and its conditional variance is at most $\frac1{2d}\sum_{v\sim y}q_0(v)^2$. There are at most as many steps as for $\eta'$. If $\theta\le\gamma$, then $r\ge\log(t+1)$, and \cref{lem:odo} for $\eta'$ gives a bound for their number $U'_t$, since the mean of $\zeta_n(0)$ for $\eta'$ is at most $2\rho Mt\le\frac14M$ for $n\le t$:
+\[
+ \|U'_t(0)\|_r\le C_d(r+M+\bar M\sqrt r)\le C_dM .
+\]
+As $\sum_vq_0(v)^2\le C_d$, we get from \cite[Lemma 4.5]{BRP} $\|\hat I_t-E[\hat I_t\mid\hat\eta]\|_r\le C_d(\sqrt{rM}+r)\le C_d\sqrt\gamma\,M$. Now we reveal the values $\hat\eta(y)$. If $\hat\eta(y)$ changes by $\nu$, then $E[\hat I_t\mid\hat\eta]$ changes by at most $q_0(y)|\nu|$. The value at $0$ has no effect. We reveal first the values in $B_{r_0}\setminus\{0\}$. They are in $[-\bar M,1]$, so by the bounded difference inequality this part of the martingale has $L^r$ norm at most $C\sqrt r\,(\bar M+1)(\sum_yq_0(y)^2)^{1/2}\le C_d\bar M\sqrt r$. For $|y|>r_0$ the differences are at most $(M+1)q_0(y)\le C_dMr_0^{2-d}\le C_d$, and their conditional variances are at most $2q_0(y)^2E\hat\eta(y)^2\le C_d\bar M^2q_0(y)^2$, since $\rho M^2\le1$. For this part we use \cite[Lemma 4.5]{BRP}. Hence
+\[
+ \bigl\|E[\hat I_t\mid\hat\eta]-E\hat I_t\bigr\|_r\le C_d(\bar M\sqrt r+r)\le C_d\sqrt\gamma\,M .
+\]
+Together $\|\hat I_t-E\hat I_t\|_r\le C_2\sqrt\gamma\,M$, where $C_2$ depends on $d$ only. We fix $\gamma$ with $C_2\sqrt\gamma\le2\eps/e$. Then the probability of the last event is at most $e^{-r}=e^{-\gamma M}\le\rho$, if $\theta\le\gamma$. This proves \cref{eq:shallow}. We take $\theta=\min\{1/(4C_1),\gamma,\frac12\}$, which depends on $d$ only.
+
+\emph{Conclusion.} For $t=t_i$ we have found $h_t\ge\frac12\rho M$ and $k_t\le C_d\rho M^{2/(d-2)}$. So
+\[
+ k_t/h_t\le C_dM_i^{-(d-4)/(d-2)}\to0\qquad(i\to\infty),
+\]
+and \cref{prop:crit}(a) completes the proof.
+\end{proof}
+
+In dimension four the factor $|x-z|^{4-d}$ in \cref{prop:pair} would be $1$, and the first step of the proof of \cref{prop:crit}(b) fails. No other bound can take its place. For the laws \cref{eq:law} the number of holes in a ball of radius $h_t^{-1/4}$ has a mean of order $1$, but by \cref{prop:holes,prop:slow} it is $0$ with probability tending to $1$. By the Cauchy--Schwarz inequality its second moment tends to infinity, so holes at two sites of the ball are on average much more likely than $h_t^2$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{How far away is the nearest hole?} By \cref{prop:slow,prop:holes} its distance from $0$ is large compared with $h_t^{-1/4}$. Is it a power of $\log t$ times $h_t^{-1/4}$ or more? The proof of \cref{prop:holes} works for balls of radius $Kh_s^{-1/4}$ with $K^4=o(\sqrt{\log t})$, as far as the inequality at its end is concerned, and says nothing beyond this.
+\item \emph{What is the order of $h_t$ in dimension four?} It is between $c/t$ and $C\log t/t$ \cite[Corollary 1.3]{BRP}. The argument of \cref{sec:holes} compares two laws at one time and gives no information about $h_t$ itself. \cref{lem:loss} with $n$ of order $1/h_q$ gives $h_s-h_{s+1}\le Ch_s^2$, which is the lower bound again. For the upper bound it would be enough that $h_s-h_{s+1}\ge ch_s^2$, that is, that particles and holes are not too well separated, while \cref{thm:main} says that they are separated to some extent.
+\item \emph{How fast does the probability in \cref{eq:question} tend to $0$?} This is the second part of \cite[Open Question 3]{DGJLS}. The proof of \cref{prop:holes} gives a bound of order $K^2(\log t)^{-1/4}$ for the probability that there is a hole within distance $Kh_s^{-1/4}$, up to the error terms of \cref{lem:good}. The loss of a square root in the change of measure can be reduced by H\"older's inequality, but the exponent $\frac12$ is not reached. We do not know a lower bound, and we do not know whether the true rate is a power of $\log t$.
+\item \emph{For which laws does \cref{eq:question} hold in $d\ge5$?} By \cref{prop:crit} it holds if and only if $k_t/h_t\to0$. \cref{thm:law} gives this along a sequence of times only, and we do not know a law for which it holds along all times. By \cref{lem:sink} the ratio depends on the law of the number $I_t$ of arrivals at a sink. The proof of \cref{thm:high} compares $P(I_t\le j+1)$ with $P(I_t\le j)$ for $j\le c\log t$ with a small constant $c$. If $\eta(0)^-$ has only some exponential moments, then sites of depth $C\log t$ with a large constant $C$ matter, and for these we have no such comparison. Is there a $\theta_c$, depending on $d$ only, such that \cref{eq:question} fails for all laws with $Ee^{\theta\eta(0)^-}<\infty$ for some $\theta>\theta_c$?
+\item \emph{Does the probability in \cref{eq:question} converge for the parking model in $d\ge5$, and to which limit?} The proof of \cref{thm:high} compares first and second moments and gives a small lower bound. If the holes and particles were asymptotically independent Poisson processes with equal density, the limit would be $\frac12$. The bound in \cref{prop:pair} has a constant in front of $k_t^2$ that need not be close to $1$, and there is no such bound for a hole and a particle.
+\item \emph{Is an exponential moment needed?} The proof of \cref{thm:main} uses it only for the bound $h_t\le C\log t/t$ of \cite[Corollary 1.3]{BRP}. Everything else in dimension four works for integer-valued laws of mean $0$ that are not constant and have a finite second moment. It is not known to us for which of these laws the bound holds.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The question studied here is due to M.~Damron, J.~Gravner, M.~Junge, H.~Lyu and D.~Sivakoff.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+The proofs do not use computer programs, and no data were generated for this paper. The AI agents mentioned in the declaration below ran inside the Brain framework \cite{BrainFramework}, which connects them to Math Brain \cite{MathBrainRepo} (\url{https://github.com/yspennstate/math-brain-public}), a persistent memory shared by many Claude and Codex agents. The agents keep claims, proofs, failed attempts and methods there. Both systems are described in \cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. Claude Opus 5.6 (Anthropic) found and wrote the proofs and wrote the text. Separate Claude passes, which were given only the statements and the proofs, derived the main steps again. One of them found a gap in an estimate in the proof of \cref{thm:law}, which was closed afterwards, and they found no other failing step. No mathematician has read the proofs. The checks are not peer review or formal verification.
+The question is due to Damron, Gravner, Junge, Lyu and Sivakoff \cite{DGJLS}. The one-discrepancy lemma, the equality of the two densities, the bounds for $h_t$ and the estimate for the fluctuations of the odometer are due to Bou-Rabee and Panagiotis \cite{BRP}. They are used here without a new proof, except that \cref{lem:odo} gives another proof of the upper bound for $h_t$ in $d\ge4$. \cref{prop:pair,lem:sink} extend their Proposition 8.3 and a part of their Lemma 8.2 to more general laws. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BRP} A.~Bou-Rabee and C.~Panagiotis, \emph{Sharpness and critical scaling of parking}, preprint, 2026. arXiv:2609.02820v1
+\bibitem{BL91} M.~Bramson and J.~L.~Lebowitz, \emph{Asymptotic behavior of densities for two-particle annihilating random walks}, J. Statist. Phys. 62 (1991), 297--372. \url{https://doi.org/10.1007/BF01020872}
+\bibitem{BL01} M.~Bramson and J.~L.~Lebowitz, \emph{Spatial structure in low dimensions for diffusion limited two-particle reactions}, Ann. Appl. Probab. 11 (2001), 121--181. \url{https://doi.org/10.1214/aoap/998926989}
+\bibitem{CRS} M.~Cabezas, L.~T.~Rolla, and V.~Sidoravicius, \emph{Recurrence and density decay for diffusion-limited annihilating systems}, Probab. Theory Related Fields 170 (2018), 587--615. \url{https://doi.org/10.1007/s00440-017-0763-3}
+\bibitem{DGJLS} M.~Damron, J.~Gravner, M.~Junge, H.~Lyu, and D.~Sivakoff, \emph{Parking on transitive unimodular graphs}, Ann. Appl. Probab. 29 (2019), 2089--2113. \url{https://doi.org/10.1214/18-AAP1443}
+\bibitem{DLS} M.~Damron, H.~Lyu, and D.~Sivakoff, \emph{Stretched exponential decay for subcritical parking times on $\mathbb Z^d$}, Random Structures Algorithms 59 (2021), no.~2, 143--154. \url{https://doi.org/10.1002/rsa.21001}
+\bibitem{JJLS} T.~Johnson, M.~Junge, H.~Lyu, and D.~Sivakoff, \emph{Particle density in diffusion-limited annihilating systems}, Ann. Probab. 51 (2023), no.~6, 2301--2344. \url{https://doi.org/10.1214/23-AOP1653}
+\bibitem{Pin} I.~Pinelis, \emph{Optimum bounds for the distributions of martingales in Banach spaces}, Ann. Probab. 22 (1994), 1679--1706. \url{https://doi.org/10.1214/aop/1176988477}
+\bibitem{PRS} M.~Przykucki, A.~Roberts, and A.~Scott, \emph{Parking on the integers}, Ann. Appl. Probab. 33 (2023), no.~2, 1076--1101. \url{https://doi.org/10.1214/22-AAP1836}
+\bibitem{Qiu} J.~Qiu, \emph{Density asymptotics for two-species annihilation with unequal diffusivities}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25236620}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24150837}
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+The third column links to the section, the fourth to the page of the definition.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+$\eta(y)$, $p$ & number of particles, or minus the number of holes, at the start; density in the laws \cref{eq:law} & \cref{sec:intro} & \pageref{def:eta}\\
+$A_t$, $H_t$, $h_t$ & active particles and unfilled holes after $t$ rounds, $H_t$ also for the sites with a hole; density of each & \cref{sec:intro} & \pageref{def:AH}\\
+$E_L(t)$ & the nearest hole is at least $L$ times as far as the nearest active particle & \cref{sec:intro} & \pageref{def:E}\\
+$B_r$, $X$, $P_y$, $q_z(y)$ & ball about $0$; simple random walk, its law from $y$, its probability to visit $z$ & \cref{sec:holes} & \pageref{def:B}\\
+$K$, $s$, $R$ & parameter, a time close to $t$, and the radius $Kh_s^{-1/4}$ & \cref{sec:holes} & \pageref{def:R}\\
+$D_y(r)$ & site of the discrepancy caused by a particle added at $y$, after round $r$ & \cref{sec:holes} & \pageref{def:D}\\
+$\eps$, $n_0$, $t'$, $T$ & $n_0=\lceil t^{1-\eps}\rceil$; ends of a time interval with few filled holes & \cref{sec:holes} & \pageref{def:n0}\\
+$Z$, $N$ & holes in $B_R$ at time $T$, and their number & \cref{sec:holes} & \pageref{def:Z}\\
+$w$, $V$, $\mu$, $\beta$, $\sigma_0$, $P_\theta$ & weight, the sum of its squares; a value $-\mu$ of $\eta(0)$, the function in the change of the law and its variance; the changed law & \cref{sec:holes} & \pageref{def:w}\\
+$\tau(y)$ & probability that the discrepancy from $y$ waits on $Z$ at time $T$ & \cref{sec:holes} & \pageref{def:tau}\\
+$\mathcal G$, $c_0$ & event that the sum in \cref{lem:deriv} is large if $N\ge1$ & \cref{sec:holes} & \pageref{def:G}\\
+$\omega$, $D$, $P_\omega^{(r,v)}$ & evolution of the base; chain of one discrepancy in it; its law with $D_r=v$ & \cref{sec:slow} & \pageref{def:om}\\
+$\omega^{(\nu)}$, $E^{(\nu)}$ & evolution of the model with $\eta(0)$ replaced by $\nu$; expectation for it & \cref{sec:slow} & \pageref{def:env}\\
+$J_s$ & the chain is active at time $s-1$ and waiting at time $s$ & \cref{sec:slow} & \pageref{def:J}\\
+$\alpha(\nu,r,v)$, $\mathcal S$ & weights; the set of good times & \cref{sec:slow} & \pageref{def:S}\\
+$\varphi$, $X_\varphi$, $Y_\varphi$, $\psi^{\varphi,\nu}_r(v)$ & weight of a sum of $A_q$ or $H_q$; effect of a particle added at $v$ after round $r$ & \cref{sec:slow} & \pageref{def:psi}\\
+$p_n$, $\bar p_n$ & transition probabilities of the walk; mean of $p_n$ and $p_{n+1}$ & \cref{sec:slow} & \pageref{def:pn}\\
+$t_k$, $\hat c$, $b$ & first time with $h_t\le2^{-k}$; constant in $h_t\ge\hat c/(t+1)$; $\hat c/64$ & \cref{sec:slow} & \pageref{def:tk}\\
+$a$, $M'$, $s_1$, $s_2$, $\mathcal H$ & constants in the condition on $t$; $t-2a/h_t$ and $t-a/h_t$; holes at time $s_1$ & \cref{sec:particles} & \pageref{def:s12}\\
+$B$, $w_1$, $\rho$, $Q$ & ball of radius $(M/h)^{1/2}$; $\eta_1/h$, the length of a move; $Kh^{-1/4}$; the box of $0$ & \cref{sec:particles} & \pageref{def:BQ}\\
+$k_t$ & probability that there is a hole at a given site at time $t$ & \cref{sec:high} & \pageref{def:kt}\\
+$G$, $g$, $U_t$ & Green function, $G(0)$; number of steps made from a site in the first $t$ rounds & \cref{sec:high} & \pageref{def:Green}\\
+$\chi$, $R$, $t_0$ & small constant; the radius $\chi h_t^{-1/d}$; the time $t-\lceil R^2\rceil$ & \cref{sec:high} & \pageref{def:good}\\
+$\kappa$, $\mathcal Z$ & small constant; good sites that keep a hole and have no particle within $\kappa R$ & \cref{sec:high} & \pageref{def:zz}\\
+$I_t$, $m_t$, $\sigma_i$, $W_t$ & number of arrivals at a sink in $0$; mean of $U_t(0)$; $P(I_t\le i)$; number of steps from neighbours of the sink & \cref{sec:high} & \pageref{def:sink}\\
+$\theta$, $M_j$, $\rho_j$ & exponent, depths of the deep sites and their probabilities $e^{-\theta M_j}$ & \cref{sec:high} & \pageref{def:deep}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
