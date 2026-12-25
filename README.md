@@ -1,5 +1,7 @@
 # The nearest car and the nearest free spot in critical parking
 
+Zenodo: [doi:10.5281/zenodo.25627203](https://doi.org/10.5281/zenodo.25627203) (all versions).
+
 Yitzchak Shmalo
 
 In the critical parking model every site of Z^d has a car or a parking spot, each with probability 1/2. The cars move as independent
