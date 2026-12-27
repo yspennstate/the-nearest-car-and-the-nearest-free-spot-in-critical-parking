@@ -1,5 +1,7 @@
 # The nearest car and the nearest free spot in critical parking
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25627203](https://doi.org/10.5281/zenodo.25627203) (all versions).
 
 Yitzchak Shmalo
